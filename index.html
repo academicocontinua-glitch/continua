@@ -1,1 +1,58 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutas de Aprendizaje | Portal Comercial</title>
+<style>
+:root{--navy:#142b4a;--navy2:#1d3d63;--blue:#2876b9;--cyan:#eaf3fb;--ink:#1c2938;--muted:#718096;--line:#e4eaf0;--bg:#f4f7fb;--white:#fff;--green:#21865b;--red:#c44545;--shadow:0 10px 30px rgba(20,43,74,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:white;padding:22px max(22px,calc((100vw - 1180px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:13px}.seal{height:46px;width:46px;border:1px solid #ffffff55;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#ffffff12}.brand h1{font-size:18px;margin:0;letter-spacing:.4px}.brand p{margin:4px 0 0;color:#c8d7e8;font-size:12px}.modebtn{border:1px solid #ffffff65;color:white;background:#ffffff12;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:650}.hero{max-width:1180px;margin:28px auto 0;padding:0 22px 26px}.hero h2{font-size:clamp(25px,4vw,36px);margin:0 0 9px}.hero p{color:#d3dfeb;margin:0;max-width:720px;line-height:1.55}
+main{max-width:1180px;margin:26px auto;padding:0 22px 60px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px;flex-wrap:wrap}.toolbar h3{margin:0;font-size:18px}.search{width:min(100%,340px);padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:white;font-size:14px;outline:none}.search:focus,input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2876b91c}
+.area-list{display:grid;gap:12px}.area{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #102b4910}.area-head{display:flex;align-items:center;gap:14px;padding:17px 19px;cursor:pointer}.area-icon{height:40px;width:40px;display:grid;place-items:center;border-radius:12px;background:var(--cyan);color:var(--blue);font-weight:800}.area-title{flex:1}.area-title strong{display:block;font-size:15px;letter-spacing:.25px}.area-title small{display:block;color:var(--muted);margin-top:4px}.chevron{color:#6d8095;font-size:19px;transition:.2s}.area.open .chevron{transform:rotate(180deg)}.area-content{display:none;border-top:1px solid var(--line);padding:18px;background:#fbfcfe}.area.open .area-content{display:block}.diploma{border:1px solid var(--line);background:white;border-radius:12px;margin-bottom:12px;overflow:hidden}.diploma:last-child{margin-bottom:0}.diploma-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:15px 16px}.diploma h4{margin:0;font-size:14px;line-height:1.45}.total{white-space:nowrap;background:#edf4fa;color:#245c8b;padding:6px 9px;border-radius:8px;font-size:12px;font-weight:750}.courses{padding:0 16px 13px}.course{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:10px 0;border-top:1px solid #eef1f5;font-size:13px;line-height:1.45}.course-name{flex:1}.hours{white-space:nowrap;font-size:12px;color:#275e8b;background:#f0f6fb;border-radius:7px;padding:4px 8px;font-weight:700}.empty{padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:13px}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.panel.active{display:block}.panel h2{margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;font-weight:700;color:#536579}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px}.field textarea{min-height:75px;resize:vertical}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:white}.secondary{background:#edf2f7;color:#33475b}.danger{background:#fff0f0;color:var(--red)}.success{background:#eaf7f0;color:var(--green)}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-area{border:1px solid var(--line);border-radius:12px;margin-top:13px;overflow:hidden}.admin-area-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;background:#f7f9fc}.admin-area-head strong{font-size:14px}.admin-diploma{padding:13px 14px;border-top:1px solid var(--line)}.admin-diploma-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.admin-diploma-head strong{font-size:13px}.admin-course-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #eef1f5;font-size:12px}.admin-course-row:first-of-type{margin-top:9px}.muted{color:var(--muted)}.notice{font-size:12px;color:#765c22;background:#fff8e7;border:1px solid #f2e4bd;padding:12px;border-radius:10px;line-height:1.5;margin-top:18px}.hidden{display:none!important}.foot{text-align:center;color:#8b98a8;font-size:11px;padding:22px}
+@media(max-width:700px){header{padding:18px 17px}.hero{margin-top:24px;padding:0 17px 22px}main{padding:0 15px 45px}.admin-grid{grid-template-columns:1fr}.diploma-head{flex-direction:column}.total{align-self:flex-start}.top{align-items:flex-start}.brand h1{font-size:15px}.modebtn{font-size:12px;padding:9px 10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="seal">✦</div><div><h1>RUTAS DE APRENDIZAJE</h1><p>Portal de consulta · Equipo comercial</p></div></div>
+  <button class="modebtn" id="modeBtn">⚙ Modo programador</button>
+ </div>
+ <section class="hero"><h2>Conecta cursos, construye tu ruta.</h2><p>Explora las áreas de aprendizaje, conoce los diplomas disponibles y revisa los cursos que conforman cada ruta, junto con sus horas lectivas.</p></section>
+</header>
+<main>
+ <section id="commercial">
+  <div class="toolbar"><h3>Áreas de aprendizaje</h3><input class="search" id="search" placeholder="Buscar área, diploma o curso…"></div>
+  <div class="area-list" id="areaList"></div>
+ </section>
+ <section id="admin" class="panel">
+  <h2>Panel de programación</h2><p class="sub">Administra las áreas, los diplomas y los cursos del portal.</p>
+  <div class="notice">Los cambios de esta primera versión se guardan en el almacenamiento local de este navegador. Para que todos los comerciales vean los mismos cambios desde distintos equipos, posteriormente conectaremos el portal a una base de datos con acceso autenticado.</div>
+  <div class="admin-grid" style="margin-top:20px">
+   <div>
+    <h3 style="font-size:15px;margin:0 0 12px">Crear nueva área</h3>
+    <div class="field"><label>Nombre del área</label><input id="newAreaName" placeholder="Ej. ODONTOLOGÍA"></div>
+    <button class="btn primary" id="addArea">＋ Agregar área</button>
+   </div>
+   <div>
+    <h3 style="font-size:15px;margin:0 0 12px">Agregar diploma y cursos</h3>
+    <div class="field"><label>Área</label><select id="targetArea"></select></div>
+    <div class="field"><label>Nombre del diploma</label><input id="newDiplomaName" placeholder="Nombre del diploma"></div>
+    <div class="field"><label>Total de horas lectivas del diploma</label><input id="newDiplomaHours" type="number" min="0" placeholder="Ej. 192"></div>
+    <div class="field"><label>Nombre del curso</label><input id="newCourseName" placeholder="Nombre del curso"></div>
+    <div class="field"><label>Horas lectivas (HL)</label><input id="newCourseHours" type="number" min="0" placeholder="Ej. 64"></div>
+    <button class="btn primary" id="addDiploma">＋ Crear diploma con primer curso</button>
+   </div>
+  </div>
+  <div style="border-top:1px solid var(--line);margin:22px 0 16px"></div>
+  <div class="toolbar"><h3 style="font-size:16px">Contenido existente</h3><span class="muted" style="font-size:12px">Editar o eliminar elementos</span></div>
+  <div id="adminTree"></div>
+  <div class="admin-actions" style="margin-top:20px"><button class="btn secondary" id="exportData">Exportar respaldo JSON</button><button class="btn secondary" id="resetData">Restaurar información inicial</button><button class="btn success" id="backCommercial">Volver al portal comercial</button></div>
+ </section>
+</main>
+<div class="foot">Portal de Rutas de Aprendizaje · Equipo comercial</div>
+<script>
+const INITIAL_DATA = 
