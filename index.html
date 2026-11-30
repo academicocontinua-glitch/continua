@@ -27,14 +27,7 @@
 }
 
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 
@@ -54,17 +47,8 @@ button{cursor:pointer}
   box-shadow:0 5px 20px #102e4e25;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:15px;
-}
-
-.brand-logos{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.brand{display:flex;align-items:center;gap:15px}
+.brand-logos{display:flex;align-items:center;gap:12px}
 
 .brand-logos img{
   height:43px;
@@ -79,34 +63,11 @@ button{cursor:pointer}
   transition:.2s;
 }
 
-.brand-logos img:hover{
-  transform:scale(1.04);
-}
-
-.logo-divider{
-  width:1px;
-  height:35px;
-  background:#ffffff55;
-}
-
-.brand h1{
-  margin:0;
-  font-size:16px;
-  font-weight:800;
-  letter-spacing:.4px;
-}
-
-.brand p{
-  margin:4px 0 0;
-  color:#C9DCEC;
-  font-size:11px;
-}
-
-.top-actions{
-  display:flex;
-  gap:10px;
-  align-items:center;
-}
+.brand-logos img:hover{transform:scale(1.04)}
+.logo-divider{width:1px;height:35px;background:#ffffff55}
+.brand h1{margin:0;font-size:16px;font-weight:800;letter-spacing:.4px}
+.brand p{margin:4px 0 0;color:#C9DCEC;font-size:11px}
+.top-actions{display:flex;gap:10px;align-items:center}
 
 .admin-button{
   border:1px solid #ffffff50;
@@ -117,7 +78,6 @@ button{cursor:pointer}
   font-size:12px;
   font-weight:700;
 }
-
 .admin-button:hover{background:#ffffff25}
 
 /* PORTADA */
@@ -130,14 +90,24 @@ button{cursor:pointer}
   overflow:hidden;
 }
 
+/* LOGO JARVIS+ DIFUMINADO COMO MARCA DE AGUA */
+
 .hero:after{
-  content:"✦";
+  content:"";
   position:absolute;
-  right:9%;
-  top:-65px;
-  font-size:300px;
-  color:#ffffff09;
-  transform:rotate(15deg);
+  top:50%;
+  left:50%;
+  width:min(460px,75vw);
+  height:min(460px,75vw);
+  transform:translate(-50%,-50%);
+  background-image:url("https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/JARVIS%20IMAGEN%20(1).png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:.12;
+  filter:blur(2px);
+  pointer-events:none;
+  z-index:0;
 }
 
 .hero-content{
@@ -176,35 +146,14 @@ button{cursor:pointer}
   font-size:14px;
 }
 
-.hero-stats{
-  display:flex;
-  gap:30px;
-  margin-top:28px;
-  flex-wrap:wrap;
-}
-
-.stat{
-  border-left:2px solid #6BC3EC;
-  padding-left:12px;
-}
-
-.stat strong{
-  display:block;
-  font-size:21px;
-}
-
-.stat span{
-  font-size:11px;
-  color:#C7DCEC;
-}
+.hero-stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.stat{border-left:2px solid #6BC3EC;padding-left:12px}
+.stat strong{display:block;font-size:21px}
+.stat span{font-size:11px;color:#C7DCEC}
 
 /* CONTENIDO */
 
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:35px 24px 65px;
-}
+.container{max-width:1200px;margin:auto;padding:35px 24px 65px}
 
 .section-head{
   display:flex;
@@ -215,28 +164,10 @@ button{cursor:pointer}
   margin-bottom:22px;
 }
 
-.section-head h3{
-  font-size:21px;
-  margin:0;
-}
-
-.section-head p{
-  font-size:12px;
-  color:var(--muted);
-  margin:6px 0 0;
-}
-
-.search-wrap{
-  position:relative;
-  width:min(100%,350px);
-}
-
-.search-wrap span{
-  position:absolute;
-  left:14px;
-  top:13px;
-  color:#8496AA;
-}
+.section-head h3{font-size:21px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.search-wrap{position:relative;width:min(100%,350px)}
+.search-wrap span{position:absolute;left:14px;top:13px;color:#8496AA}
 
 .search{
   width:100%;
@@ -250,18 +181,11 @@ button{cursor:pointer}
   transition:.2s;
 }
 
-.search:focus{
-  border-color:var(--blue2);
-  box-shadow:0 0 0 3px #2588c91b;
-}
+.search:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2588c91b}
 
 /* ÁREAS */
 
-.area-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
+.area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 
 .area-card{
   background:white;
@@ -275,16 +199,8 @@ button{cursor:pointer}
   min-height:154px;
 }
 
-.area-card:hover{
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-  border-color:#9AC8E7;
-}
-
-.area-card.selected{
-  border:2px solid var(--blue2);
-  background:#F6FBFF;
-}
+.area-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#9AC8E7}
+.area-card.selected{border:2px solid var(--blue2);background:#F6FBFF}
 
 .area-card:after{
   content:"";
@@ -309,35 +225,13 @@ button{cursor:pointer}
   margin-bottom:14px;
 }
 
-.area-card h4{
-  margin:0 0 7px;
-  font-size:14px;
-  font-weight:800;
-  position:relative;
-  z-index:1;
-}
-
-.area-card small{
-  color:var(--muted);
-  font-size:11px;
-}
-
-.area-arrow{
-  position:absolute;
-  right:18px;
-  top:22px;
-  color:#A3B5C7;
-  z-index:2;
-}
+.area-card h4{margin:0 0 7px;font-size:14px;font-weight:800;position:relative;z-index:1}
+.area-card small{color:var(--muted);font-size:11px}
+.area-arrow{position:absolute;right:18px;top:22px;color:#A3B5C7;z-index:2}
 
 /* DETALLE DE RUTAS */
 
-.detail-section{
-  display:none;
-  margin-top:35px;
-  animation:fadeUp .4s ease;
-}
-
+.detail-section{display:none;margin-top:35px;animation:fadeUp .4s ease}
 .detail-section.visible{display:block}
 
 @keyframes fadeUp{
@@ -354,16 +248,8 @@ button{cursor:pointer}
   margin-bottom:19px;
 }
 
-.detail-title h3{
-  margin:0;
-  font-size:20px;
-}
-
-.detail-title p{
-  color:var(--muted);
-  font-size:12px;
-  margin:6px 0 0;
-}
+.detail-title h3{margin:0;font-size:20px}
+.detail-title p{color:var(--muted);font-size:12px;margin:6px 0 0}
 
 .diploma-card{
   background:white;
@@ -385,13 +271,7 @@ button{cursor:pointer}
 }
 
 .diploma-head:hover{background:#F8FBFE}
-
-.diploma-heading{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  flex:1;
-}
+.diploma-heading{display:flex;align-items:center;gap:13px;flex:1}
 
 .diploma-symbol{
   height:44px;
@@ -405,23 +285,9 @@ button{cursor:pointer}
   font-size:21px;
 }
 
-.diploma-heading h4{
-  margin:0;
-  font-size:14px;
-  line-height:1.5;
-}
-
-.diploma-heading p{
-  margin:5px 0 0;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.diploma-meta{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.diploma-heading h4{margin:0;font-size:14px;line-height:1.5}
+.diploma-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.diploma-meta{display:flex;align-items:center;gap:12px}
 
 .total-hours{
   background:#EAF4FB;
@@ -433,33 +299,14 @@ button{cursor:pointer}
   white-space:nowrap;
 }
 
-.expand{
-  color:#8298AD;
-  transition:.3s;
-}
-
+.expand{color:#8298AD;transition:.3s}
 .diploma-card.open .expand{transform:rotate(180deg)}
-
-.diploma-body{
-  display:none;
-  padding:23px;
-  background:#F9FBFD;
-  border-top:1px solid var(--border);
-}
-
-.diploma-card.open .diploma-body{
-  display:block;
-  animation:fadeUp .3s ease;
-}
+.diploma-body{display:none;padding:23px;background:#F9FBFD;border-top:1px solid var(--border)}
+.diploma-card.open .diploma-body{display:block;animation:fadeUp .3s ease}
 
 /* RUTA ANIMADA */
 
-.route{
-  max-width:790px;
-  margin:0 auto;
-  position:relative;
-  padding:8px 0;
-}
+.route{max-width:790px;margin:0 auto;position:relative;padding:8px 0}
 
 .route-line{
   position:absolute;
@@ -483,9 +330,7 @@ button{cursor:pointer}
   animation:drawLine 1.7s ease forwards;
 }
 
-@keyframes drawLine{
-  to{height:100%}
-}
+@keyframes drawLine{to{height:100%}}
 
 .route-step{
   position:relative;
@@ -540,18 +385,8 @@ button{cursor:pointer}
   gap:12px;
 }
 
-.step-content strong{
-  font-size:12px;
-  line-height:1.6;
-  font-weight:700;
-}
-
-.step-content small{
-  display:block;
-  font-size:10px;
-  color:#91A0B0;
-  margin-top:4px;
-}
+.step-content strong{font-size:12px;line-height:1.6;font-weight:700}
+.step-content small{display:block;font-size:10px;color:#91A0B0;margin-top:4px}
 
 .step-hours{
   white-space:nowrap;
@@ -597,24 +432,9 @@ button{cursor:pointer}
   box-shadow:0 8px 22px #163C5B20;
 }
 
-.final-card span{
-  font-size:9px;
-  font-weight:800;
-  color:#F7D68F;
-  letter-spacing:1.5px;
-}
-
-.final-card h4{
-  font-size:15px;
-  line-height:1.5;
-  margin:7px 0;
-}
-
-.final-card p{
-  font-size:10px;
-  color:#D0E4F4;
-  margin:0;
-}
+.final-card span{font-size:9px;font-weight:800;color:#F7D68F;letter-spacing:1.5px}
+.final-card h4{font-size:15px;line-height:1.5;margin:7px 0}
+.final-card p{font-size:10px;color:#D0E4F4;margin:0}
 
 .final-stamp{
   display:inline-flex;
@@ -641,11 +461,7 @@ button{cursor:pointer}
 
 /* PANEL PROGRAMADOR */
 
-.admin-panel{
-  display:none;
-  margin-top:30px;
-}
-
+.admin-panel{display:none;margin-top:30px}
 .admin-panel.active{display:block}
 
 .admin-top{
@@ -658,12 +474,7 @@ button{cursor:pointer}
 
 .admin-top h2{margin:0 0 7px;font-size:22px}
 .admin-top p{margin:0;color:#D0E4F4;font-size:12px}
-
-.admin-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
-}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
 
 .admin-box{
   background:white;
@@ -672,11 +483,7 @@ button{cursor:pointer}
   border-radius:15px;
 }
 
-.admin-box h3{
-  margin:0 0 17px;
-  font-size:15px;
-}
-
+.admin-box h3{margin:0 0 17px;font-size:15px}
 .field{margin-bottom:13px}
 
 .field label{
@@ -736,11 +543,7 @@ button{cursor:pointer}
 }
 
 .admin-area-head strong{font-size:13px}
-
-.admin-diploma{
-  padding:16px;
-  border-top:1px solid var(--border);
-}
+.admin-diploma{padding:16px;border-top:1px solid var(--border)}
 
 .admin-diploma-head{
   display:flex;
@@ -776,13 +579,7 @@ button{cursor:pointer}
   margin-bottom:20px;
 }
 
-.admin-footer{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:23px;
-}
-
+.admin-footer{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}
 .hidden{display:none!important}
 
 /* PIE DE PÁGINA */
@@ -805,18 +602,9 @@ footer strong{color:#176EAA}
 }
 
 @media(max-width:600px){
-  .topbar{
-    padding:10px 15px;
-    min-height:68px;
-  }
-
-  .brand{
-    gap:9px;
-  }
-
-  .brand-logos{
-    gap:7px;
-  }
+  .topbar{padding:10px 15px;min-height:68px}
+  .brand{gap:9px}
+  .brand-logos{gap:7px}
 
   .brand-logos img{
     height:34px;
@@ -825,18 +613,11 @@ footer strong{color:#176EAA}
     border-radius:7px;
   }
 
-  .logo-divider{
-    height:27px;
-  }
-
+  .logo-divider{height:27px}
   .brand h1{font-size:11px}
   .brand p{font-size:9px}
 
-  .admin-button{
-    padding:9px;
-    font-size:10px;
-  }
-
+  .admin-button{padding:9px;font-size:10px}
   .hero{padding:35px 22px}
   .container{padding:25px 15px 45px}
   .area-grid{grid-template-columns:1fr}
@@ -844,11 +625,7 @@ footer strong{color:#176EAA}
   .diploma-head{align-items:flex-start}
   .diploma-meta{gap:5px}
 
-  .step-content{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
+  .step-content{align-items:flex-start;flex-direction:column}
   .step-hours{align-self:flex-start}
   .route-line{left:25px}
   .hero-stats{gap:18px}
@@ -859,85 +636,62 @@ footer strong{color:#176EAA}
 <body>
 
 <header class="topbar">
-
   <div class="brand">
-
-    <!-- LOGOTIPOS JARVIS Y CONTINUA -->
     <div class="brand-logos">
-
       <img
         src="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/JARVIS%20IMAGEN%20(1).png"
         alt="Logo Jarvis"
         onerror="this.style.display='none'"
       >
-
       <div class="logo-divider"></div>
-
       <img
         src="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/CONTINUA%20LOGO%20(1).png"
         alt="Logo CONTINUA"
         onerror="this.style.display='none'"
       >
-
     </div>
 
     <div>
       <h1>RUTAS DE APRENDIZAJE</h1>
       <p>CONTINUA · Equipo comercial</p>
     </div>
-
   </div>
 
   <div class="top-actions">
-    <button class="admin-button" id="adminButton">
-      ⚙ Modo programador
-    </button>
+    <button class="admin-button" id="adminButton">⚙ Modo programador</button>
   </div>
-
 </header>
 
 <section class="hero" id="hero">
-
   <div class="hero-content">
-
     <div class="hero-label">✦ PORTAL DE CONSULTA COMERCIAL</div>
-
     <h2>Conecta cursos.<br>Construye tu ruta.</h2>
-
     <p>
       Descubre las oportunidades de aprendizaje, identifica los cursos que
       conforman cada ruta y conoce los diplomas disponibles para tus clientes.
     </p>
 
     <div class="hero-stats">
-
       <div class="stat">
         <strong id="statAreas">0</strong>
         <span>Áreas de aprendizaje</span>
       </div>
-
       <div class="stat">
         <strong id="statDiplomas">0</strong>
         <span>Diplomas disponibles</span>
       </div>
-
       <div class="stat">
         <strong id="statCourses">0</strong>
         <span>Cursos registrados</span>
       </div>
-
     </div>
-
   </div>
-
 </section>
 
 <main class="container">
 
 <section id="commercial">
-
   <div class="section-head">
-
     <div>
       <h3>Explora nuestras áreas</h3>
       <p>Selecciona una especialidad para descubrir sus rutas de aprendizaje.</p>
@@ -945,40 +699,25 @@ footer strong{color:#176EAA}
 
     <div class="search-wrap">
       <span>⌕</span>
-      <input
-        class="search"
-        id="search"
-        placeholder="Buscar área, diploma o curso..."
-      >
+      <input class="search" id="search" placeholder="Buscar área, diploma o curso...">
     </div>
-
   </div>
 
   <div class="area-grid" id="areaGrid"></div>
 
   <section class="detail-section" id="detailSection">
-
     <div class="detail-title">
-
       <div>
         <h3 id="selectedAreaTitle">Área seleccionada</h3>
         <p>Selecciona un diploma para visualizar su ruta de aprendizaje.</p>
       </div>
-
-      <button class="btn secondary" id="closeArea">
-        ✕ Cerrar área
-      </button>
-
+      <button class="btn secondary" id="closeArea">✕ Cerrar área</button>
     </div>
-
     <div id="diplomaList"></div>
-
   </section>
-
 </section>
 
 <section class="admin-panel" id="adminPanel">
-
   <div class="admin-top">
     <h2>Panel de programación</h2>
     <p>Gestiona las áreas, diplomas y cursos del portal de aprendizaje.</p>
@@ -991,25 +730,17 @@ footer strong{color:#176EAA}
   </div>
 
   <div class="admin-grid">
-
     <div class="admin-box">
-
       <h3>＋ Nueva área de aprendizaje</h3>
-
       <div class="field">
         <label>Nombre del área</label>
-        <input id="areaName" placeholder="Ej. ODONTOLOGÍA">
+        <input id="areaName" placeholder="Ej. GESTIÓN PÚBLICA">
       </div>
-
-      <button class="btn primary" id="createArea">
-        Crear área
-      </button>
-
+      <button class="btn primary" id="createArea">Crear área</button>
     </div>
 
     <div class="admin-box">
-
-      <h3>＋ Nuevo diploma y curso</h3>
+      <h3>＋ Nuevo diploma y primer curso</h3>
 
       <div class="field">
         <label>Área de aprendizaje</label>
@@ -1032,71 +763,42 @@ footer strong{color:#176EAA}
       </div>
 
       <div class="field">
-        <label>Horas lectivas (HL)</label>
-        <input id="courseHours" type="number" min="0" placeholder="Ej. 96">
+        <label>Horas lectivas del curso</label>
+        <input id="courseHours" type="number" min="0" placeholder="Ej. 64">
       </div>
 
-      <button class="btn primary" id="createDiploma">
-        Crear diploma y curso
-      </button>
-
+      <button class="btn primary" id="createDiploma">Crear diploma y curso</button>
     </div>
-
   </div>
 
   <div class="admin-tree">
-
-    <div class="section-head">
-      <div>
-        <h3>Contenido del portal</h3>
-        <p>Administra los elementos existentes.</p>
-      </div>
-    </div>
-
+    <h3>Contenido registrado</h3>
     <div id="adminTree"></div>
-
   </div>
 
   <div class="admin-footer">
-
-    <button class="btn secondary" id="exportData">
-      ↓ Exportar respaldo
-    </button>
-
-    <button class="btn secondary" id="importButton">
-      ↑ Importar respaldo
-    </button>
-
-    <input type="file" id="importFile" accept=".json" hidden>
-
-    <button class="btn danger" id="resetData">
-      Restaurar información inicial
-    </button>
-
-    <button class="btn success" id="backCommercial">
-      Volver al portal comercial
-    </button>
-
+    <button class="btn success" id="exportData">Exportar información</button>
+    <button class="btn secondary" id="importButton">Importar información</button>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    <button class="btn danger" id="resetData">Restaurar información inicial</button>
+    <button class="btn secondary" id="backCommercial">Volver al portal comercial</button>
   </div>
-
 </section>
 
 </main>
 
 <footer>
-  Portal de Rutas de Aprendizaje · Equipo comercial<br>
   Una creación de: <strong>Lázaro Purizaca</strong>
 </footer>
 
 <script>
-
 /* =====================================================
-   INFORMACIÓN INICIAL
+   BASE DE DATOS INICIAL DE RUTAS DE APRENDIZAJE
    ===================================================== */
 
 const INITIAL_DATA = [
 {
-name:"TALENTO HUMANO Y COMUNICACIÓN",
+name:"RECURSOS HUMANOS",
 icon:"👥",
 diplomas:[
 {
@@ -1613,9 +1315,7 @@ courses:[
 ]}
 ];
 
-/* =====================================================
-   CONFIGURACIÓN Y ALMACENAMIENTO
-   ===================================================== */
+/* CONFIGURACIÓN Y ALMACENAMIENTO */
 
 const KEY="CONTINUA_RUTAS_VISUAL_V1";
 
@@ -1630,9 +1330,7 @@ const icons={
 "GESTIÓN":"📊"
 };
 
-function clone(v){
-  return JSON.parse(JSON.stringify(v));
-}
+function clone(v){return JSON.parse(JSON.stringify(v))}
 
 function normalizeData(arr){
   return arr.map(a=>({
@@ -1663,7 +1361,6 @@ function load(){
       if(validData(parsed))return normalizeData(parsed);
     }
   }catch(e){}
-
   return normalizeData(clone(INITIAL_DATA));
 }
 
@@ -1688,56 +1385,35 @@ function save(){
   renderAll();
 }
 
-/* =====================================================
-   ESTADÍSTICAS
-   ===================================================== */
+/* ESTADÍSTICAS */
 
 function renderStats(){
   $("statAreas").textContent=data.length;
-
-  $("statDiplomas").textContent=data.reduce(
-    (n,a)=>n+a.diplomas.length,0
-  );
-
-  $("statCourses").textContent=data.reduce(
-    (n,a)=>n+a.diplomas.reduce(
-      (m,d)=>m+d.courses.length,0
-    ),0
-  );
+  $("statDiplomas").textContent=data.reduce((n,a)=>n+a.diplomas.length,0);
+  $("statCourses").textContent=data.reduce((n,a)=>n+a.diplomas.reduce((m,d)=>m+d.courses.length,0),0);
 }
 
-/* =====================================================
-   ÁREAS
-   ===================================================== */
+/* ÁREAS */
 
 function renderAreas(){
   const q=$("search").value.toLocaleLowerCase("es").trim();
   const grid=$("areaGrid");
-
   grid.innerHTML="";
-
   let found=0;
 
   data.forEach((a,i)=>{
-
     const matches=
       a.name.toLocaleLowerCase("es").includes(q)||
       a.diplomas.some(d=>
         d.name.toLocaleLowerCase("es").includes(q)||
-        d.courses.some(c=>
-          c.name.toLocaleLowerCase("es").includes(q)
-        )
+        d.courses.some(c=>c.name.toLocaleLowerCase("es").includes(q))
       );
 
     if(!matches)return;
-
     found++;
 
     const card=document.createElement("div");
-
-    card.className="area-card"+(
-      selectedArea===i?" selected":""
-    );
+    card.className="area-card"+(selectedArea===i?" selected":"");
 
     card.innerHTML=`
       <div class="area-icon">${esc(a.icon)}</div>
@@ -1752,15 +1428,11 @@ function renderAreas(){
       renderAll();
 
       if(selectedArea!==null){
-        $("detailSection").scrollIntoView({
-          behavior:"smooth",
-          block:"start"
-        });
+        $("detailSection").scrollIntoView({behavior:"smooth",block:"start"});
       }
     };
 
     grid.appendChild(card);
-
   });
 
   if(!found){
@@ -1772,12 +1444,9 @@ function renderAreas(){
   }
 }
 
-/* =====================================================
-   DIPLOMAS Y RUTAS ANIMADAS
-   ===================================================== */
+/* DIPLOMAS Y RUTAS ANIMADAS */
 
 function renderDiplomas(){
-
   const section=$("detailSection");
   const list=$("diplomaList");
 
@@ -1787,674 +1456,389 @@ function renderDiplomas(){
     return;
   }
 
-  const area=data[selectedArea];
-
   section.classList.add("visible");
+  const area=data[selectedArea];
   $("selectedAreaTitle").textContent=area.name;
 
   list.innerHTML=area.diplomas.map((d,di)=>`
-
-    <article class="diploma-card">
-
-      <div class="diploma-head" onclick="toggleDiploma(this)">
-
+    <article class="diploma-card" id="diploma-${di}">
+      <div class="diploma-head" onclick="toggleDiploma(${di})">
         <div class="diploma-heading">
-
           <div class="diploma-symbol">🏅</div>
-
           <div>
             <h4>${esc(d.name)}</h4>
-            <p>${d.courses.length} cursos conforman esta ruta de aprendizaje</p>
+            <p>${d.courses.length} cursos conforman esta ruta</p>
           </div>
-
         </div>
 
         <div class="diploma-meta">
-
           <span class="total-hours">
-            ${d.total_hours??"—"} HL
+            ${d.total_hours!==null?esc(d.total_hours)+" HL":"Horas por confirmar"}
           </span>
-
           <span class="expand">⌄</span>
-
         </div>
-
       </div>
 
       <div class="diploma-body">
-
         <div class="route">
-
           <div class="route-line"></div>
 
           ${d.courses.map((c,ci)=>`
-
             <div class="route-step">
-
               <div class="step-number">${ci+1}</div>
-
               <div class="step-content">
-
                 <div>
                   <strong>${esc(c.name)}</strong>
-                  <small>Curso ${ci+1} de ${d.courses.length}</small>
+                  <small>CURSO ${String(ci+1).padStart(2,"0")} · RUTA DE APRENDIZAJE</small>
                 </div>
-
                 <span class="step-hours">
-                  ${c.hours??"—"} HL
+                  ${c.hours!==null?esc(c.hours)+" HL":"HL pendiente"}
                 </span>
-
               </div>
-
             </div>
-
           `).join("")}
 
           <div class="route-final">
-
             <div class="final-icon">🏆</div>
-
             <div class="final-card">
-
-              <span>RUTA COMPLETADA</span>
-
+              <span>DESTINO FINAL DE LA RUTA</span>
               <h4>${esc(d.name)}</h4>
-
-              <p>
-                Al completar los cursos que conforman esta ruta,
-                se obtiene el diploma correspondiente.
-              </p>
-
-              <div class="final-stamp">
-                ✓ DIPLOMA CON VALIDACIÓN
-              </div>
-
+              <p>Diploma correspondiente a la ruta de aprendizaje.</p>
+              <div class="final-stamp">✦ DIPLOMA DISPONIBLE</div>
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </article>
-
   `).join("")||`
-    <div class="empty">
-      Esta área todavía no tiene diplomas registrados.
-    </div>
+    <div class="empty">Todavía no hay diplomas registrados en esta área.</div>
   `;
-
 }
 
-function toggleDiploma(head){
-  const card=head.closest(".diploma-card");
-  const wasOpen=card.classList.contains("open");
-
-  document.querySelectorAll(".diploma-card").forEach(item=>{
-    item.classList.remove("open");
-  });
-
-  if(!wasOpen){
-    card.classList.add("open");
-  }
-}
-
-/* =====================================================
-   SELECTORES DEL PANEL PROGRAMADOR
-   ===================================================== */
-
-function renderSelectors(){
-
-  const select=$("diplomaArea");
-  const previous=select.value;
-
-  select.innerHTML=data.map((a,i)=>`
-    <option value="${i}">${esc(a.name)}</option>
-  `).join("");
-
-  if(data[previous]){
-    select.value=previous;
-  }
-
-}
-
-/* =====================================================
-   ADMINISTRACIÓN DEL CONTENIDO
-   ===================================================== */
-
-function renderAdmin(){
-
-  const tree=$("adminTree");
-
-  tree.innerHTML=data.map((a,ai)=>`
-
-    <div class="admin-area">
-
-      <div class="admin-area-head">
-
-        <strong>${esc(a.icon)} ${esc(a.name)}</strong>
-
-        <div class="admin-actions">
-
-          <button class="btn secondary"
-            onclick="editArea(${ai})">
-            Editar nombre
-          </button>
-
-          <button class="btn danger"
-            onclick="deleteArea(${ai})">
-            Eliminar área
-          </button>
-
-        </div>
-
-      </div>
-
-      ${a.diplomas.map((d,di)=>`
-
-        <div class="admin-diploma">
-
-          <div class="admin-diploma-head">
-
-            <strong>
-              🏅 ${esc(d.name)}
-              · ${d.total_hours??"—"} HL
-            </strong>
-
-            <div class="admin-actions">
-
-              <button class="btn secondary"
-                onclick="editDiploma(${ai},${di})">
-                Editar diploma
-              </button>
-
-              <button class="btn danger"
-                onclick="deleteDiploma(${ai},${di})">
-                Eliminar diploma
-              </button>
-
-            </div>
-
-          </div>
-
-          ${d.courses.map((c,ci)=>`
-
-            <div class="admin-course">
-
-              <span>
-                ${ci+1}. ${esc(c.name)} · ${c.hours??"—"} HL
-              </span>
-
-              <div class="admin-actions">
-
-                <button class="btn secondary"
-                  onclick="editCourse(${ai},${di},${ci})">
-                  Editar
-                </button>
-
-                <button class="btn danger"
-                  onclick="deleteCourse(${ai},${di},${ci})">
-                  Quitar
-                </button>
-
-              </div>
-
-            </div>
-
-          `).join("")}
-
-          <button class="btn primary"
-            style="margin-top:12px"
-            onclick="addCourse(${ai},${di})">
-            ＋ Agregar curso
-          </button>
-
-        </div>
-
-      `).join("")}
-
-    </div>
-
-  `).join("")||`
-    <div class="empty">
-      No hay áreas registradas.
-    </div>
-  `;
-
-}
-
-/* =====================================================
-   CREAR ÁREAS, DIPLOMAS Y CURSOS
-   ===================================================== */
-
-$("createArea").onclick=()=>{
-
-  const name=$("areaName").value.trim().toUpperCase();
-
-  if(!name){
-    alert("Ingresa el nombre del área.");
-    return;
-  }
-
-  if(data.some(a=>a.name.toLowerCase()===name.toLowerCase())){
-    alert("Esta área ya existe.");
-    return;
-  }
-
-  data.push({
-    name,
-    icon:icons[name]||"✦",
-    diplomas:[]
-  });
-
-  $("areaName").value="";
-
-  save();
-
-  alert("Área creada correctamente.");
-
+window.toggleDiploma=di=>{
+  const card=$("diploma-"+di);
+  if(card)card.classList.toggle("open");
 };
 
-$("createDiploma").onclick=()=>{
-
-  const ai=Number($("diplomaArea").value);
-  const diplomaName=$("diplomaName").value.trim();
-  const total=$("diplomaTotal").value;
-  const courseName=$("courseName").value.trim();
-  const hours=$("courseHours").value;
-
-  if(!data[ai]){
-    alert("Selecciona un área.");
-    return;
-  }
-
-  if(!diplomaName||!courseName){
-    alert("Completa el nombre del diploma y del curso.");
-    return;
-  }
-
-  const diploma={
-    name:diplomaName,
-    total_hours:total===""?null:Number(total),
-    courses:[{
-      name:courseName,
-      hours:hours===""?null:Number(hours)
-    }]
-  };
-
-  const existing=data[ai].diplomas.find(
-    d=>d.name.toLowerCase()===diplomaName.toLowerCase()
-  );
-
-  if(existing){
-    existing.courses.push(...diploma.courses);
-    if(total!=="")existing.total_hours=Number(total);
-  }else{
-    data[ai].diplomas.push(diploma);
-  }
-
-  $("diplomaName").value="";
-  $("diplomaTotal").value="";
-  $("courseName").value="";
-  $("courseHours").value="";
-
-  save();
-
-  alert("Diploma y curso registrados correctamente.");
-
-};
-
-/* =====================================================
-   EDITAR Y ELIMINAR ELEMENTOS
-   ===================================================== */
-
-function editArea(ai){
-
-  const current=data[ai].name;
-  const name=prompt("Nuevo nombre del área:",current);
-
-  if(name===null)return;
-
-  const clean=name.trim().toUpperCase();
-
-  if(!clean){
-    alert("El nombre no puede estar vacío.");
-    return;
-  }
-
-  data[ai].name=clean;
-  data[ai].icon=icons[clean]||data[ai].icon;
-
-  save();
-
-}
-
-function deleteArea(ai){
-
-  if(!confirm(
-    `¿Eliminar el área "${data[ai].name}" y todos sus diplomas y cursos?`
-  ))return;
-
-  data.splice(ai,1);
+$("closeArea").onclick=()=>{
   selectedArea=null;
+  renderAll();
+};
 
-  save();
+/* MODO PROGRAMADOR */
 
-}
-
-function editDiploma(ai,di){
-
-  const diploma=data[ai].diplomas[di];
-
-  const name=prompt("Nombre del diploma:",diploma.name);
-
-  if(name===null)return;
-
-  const total=prompt(
-    "Total de horas lectivas del diploma:",
-    diploma.total_hours??""
-  );
-
-  if(total===null)return;
-
-  if(!name.trim()){
-    alert("El nombre no puede estar vacío.");
-    return;
-  }
-
-  diploma.name=name.trim();
-  diploma.total_hours=total.trim()===""?null:Number(total);
-
-  save();
-
-}
-
-function deleteDiploma(ai,di){
-
-  const name=data[ai].diplomas[di].name;
-
-  if(!confirm(`¿Eliminar el diploma "${name}" y todos sus cursos?`))return;
-
-  data[ai].diplomas.splice(di,1);
-
-  save();
-
-}
-
-function editCourse(ai,di,ci){
-
-  const course=data[ai].diplomas[di].courses[ci];
-
-  const name=prompt("Nombre del curso:",course.name);
-
-  if(name===null)return;
-
-  const hours=prompt("Horas lectivas (HL):",course.hours??"");
-
-  if(hours===null)return;
-
-  if(!name.trim()){
-    alert("El nombre del curso no puede estar vacío.");
-    return;
-  }
-
-  course.name=name.trim();
-  course.hours=hours.trim()===""?null:Number(hours);
-
-  save();
-
-}
-
-function deleteCourse(ai,di,ci){
-
-  const course=data[ai].diplomas[di].courses[ci];
-
-  if(!confirm(`¿Quitar el curso "${course.name}"?`))return;
-
-  data[ai].diplomas[di].courses.splice(ci,1);
-
-  save();
-
-}
-
-function addCourse(ai,di){
-
-  const name=prompt("Nombre del nuevo curso:");
-
-  if(name===null)return;
-
-  if(!name.trim()){
-    alert("El nombre del curso no puede estar vacío.");
-    return;
-  }
-
-  const hours=prompt("Horas lectivas (HL):");
-
-  if(hours===null)return;
-
-  data[ai].diplomas[di].courses.push({
-    name:name.trim(),
-    hours:hours.trim()===""?null:Number(hours)
-  });
-
-  save();
-
-  alert("Curso agregado correctamente.");
-
-}
-
-/* =====================================================
-   ACCESO AL MODO PROGRAMADOR
-   ===================================================== */
+const USER="CONTINUA";
+const PASSWORD="Lazaro0697";
 
 $("adminButton").onclick=()=>{
+  if(!admin){
+    const u=prompt("Usuario del programador:");
+    if(u===null)return;
 
-  if(admin){
-    showCommercial();
-    return;
-  }
+    if(u!==USER){
+      alert("Usuario incorrecto.");
+      return;
+    }
 
-  const user=prompt("Usuario del modo programador:");
+    const p=prompt("Contraseña del programador:");
+    if(p===null)return;
 
-  if(user===null)return;
-
-  const password=prompt("Contraseña:");
-
-  if(password===null)return;
-
-  if(user==="CONTINUA"&&password==="Lazaro0697"){
+    if(p!==PASSWORD){
+      alert("Contraseña incorrecta.");
+      return;
+    }
 
     admin=true;
-
     $("commercial").classList.add("hidden");
     $("hero").classList.add("hidden");
     $("adminPanel").classList.add("active");
-
-    $("adminButton").textContent="← Volver al portal";
-
-    renderAll();
-
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-
+    $("adminButton").textContent="← Modo comercial";
+    renderAdmin();
   }else{
-
-    alert("Usuario o contraseña incorrectos.");
-
+    closeAdmin();
   }
-
 };
 
-function showCommercial(){
-
+function closeAdmin(){
   admin=false;
-
   $("commercial").classList.remove("hidden");
   $("hero").classList.remove("hidden");
   $("adminPanel").classList.remove("active");
-
   $("adminButton").textContent="⚙ Modo programador";
-
   renderAll();
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
 }
 
-$("backCommercial").onclick=showCommercial;
+$("backCommercial").onclick=closeAdmin;
 
-$("closeArea").onclick=()=>{
+/* ADMINISTRACIÓN DE ÁREAS */
 
-  selectedArea=null;
+$("createArea").onclick=()=>{
+  const name=$("areaName").value.trim().toUpperCase();
 
-  renderAll();
+  if(!name)return alert("Escribe el nombre del área.");
 
+  if(data.some(a=>a.name.toLowerCase()===name.toLowerCase())){
+    return alert("Esta área ya existe.");
+  }
+
+  data.push({name,icon:icons[name]||"✦",diplomas:[]});
+  $("areaName").value="";
+  save();
+  alert("Área creada correctamente.");
 };
 
-/* =====================================================
-   BUSCADOR
-   ===================================================== */
+window.renameArea=i=>{
+  const n=prompt("Nuevo nombre del área:",data[i].name);
+  if(n===null||!n.trim())return;
+
+  data[i].name=n.trim().toUpperCase();
+  data[i].icon=icons[data[i].name]||data[i].icon;
+  save();
+};
+
+window.deleteArea=i=>{
+  if(!confirm("¿Eliminar esta área y todo su contenido?"))return;
+  data.splice(i,1);
+  selectedArea=null;
+  save();
+};
+
+/* DIPLOMAS */
+
+function renderSelectors(){
+  $("diplomaArea").innerHTML=data.map((a,i)=>
+    `<option value="${i}">${esc(a.name)}</option>`
+  ).join("");
+}
+
+$("createDiploma").onclick=()=>{
+  const ai=Number($("diplomaArea").value);
+  const name=$("diplomaName").value.trim();
+  const total=$("diplomaTotal").value;
+  const course=$("courseName").value.trim();
+  const hours=$("courseHours").value;
+
+  if(!data[ai])return alert("Selecciona un área.");
+  if(!name)return alert("Ingresa el nombre del diploma.");
+  if(total==="")return alert("Ingresa las horas del diploma.");
+  if(!course)return alert("Ingresa el nombre del curso.");
+  if(hours==="")return alert("Ingresa las horas del curso.");
+
+  data[ai].diplomas.push({
+    name,
+    total_hours:Number(total),
+    courses:[{name:course,hours:Number(hours)}]
+  });
+
+  ["diplomaName","diplomaTotal","courseName","courseHours"].forEach(id=>$(id).value="");
+  save();
+  alert("Diploma y curso registrados.");
+};
+
+window.addDiploma=ai=>{
+  const name=prompt("Nombre del diploma:");
+  if(name===null||!name.trim())return;
+
+  const total=prompt("Total de horas lectivas:");
+  if(total===null)return;
+
+  data[ai].diplomas.push({
+    name:name.trim(),
+    total_hours:total===""?null:Number(total),
+    courses:[]
+  });
+
+  save();
+};
+
+window.editDiploma=(ai,di)=>{
+  const d=data[ai].diplomas[di];
+  const n=prompt("Nombre del diploma:",d.name);
+  if(n===null)return;
+
+  const h=prompt("Total de horas lectivas:",d.total_hours??"");
+  if(h===null)return;
+
+  d.name=n.trim();
+  d.total_hours=h===""?null:Number(h);
+  save();
+};
+
+window.deleteDiploma=(ai,di)=>{
+  if(!confirm("¿Eliminar este diploma y sus cursos?"))return;
+  data[ai].diplomas.splice(di,1);
+  save();
+};
+
+/* CURSOS */
+
+window.addCourse=(ai,di)=>{
+  const n=prompt("Nombre del curso:");
+  if(n===null||!n.trim())return;
+
+  const h=prompt("Horas lectivas (HL):");
+  if(h===null)return;
+
+  data[ai].diplomas[di].courses.push({
+    name:n.trim(),
+    hours:h===""?null:Number(h)
+  });
+
+  save();
+};
+
+window.editCourse=(ai,di,ci)=>{
+  const c=data[ai].diplomas[di].courses[ci];
+  const n=prompt("Nombre del curso:",c.name);
+  if(n===null)return;
+
+  const h=prompt("Horas lectivas:",c.hours??"");
+  if(h===null)return;
+
+  c.name=n.trim();
+  c.hours=h===""?null:Number(h);
+  save();
+};
+
+window.deleteCourse=(ai,di,ci)=>{
+  if(!confirm("¿Quitar este curso de la ruta?"))return;
+  data[ai].diplomas[di].courses.splice(ci,1);
+  save();
+};
+
+/* ÁRBOL DE ADMINISTRACIÓN */
+
+function renderAdmin(){
+  renderSelectors();
+
+  $("adminTree").innerHTML=data.map((a,ai)=>`
+    <div class="admin-area">
+      <div class="admin-area-head">
+        <strong>${esc(a.icon)} ${esc(a.name)}</strong>
+
+        <div class="admin-actions">
+          <button class="btn secondary" onclick="renameArea(${ai})">Editar área</button>
+          <button class="btn danger" onclick="deleteArea(${ai})">Eliminar</button>
+          <button class="btn primary" onclick="addDiploma(${ai})">＋ Diploma</button>
+        </div>
+      </div>
+
+      ${a.diplomas.map((d,di)=>`
+        <div class="admin-diploma">
+          <div class="admin-diploma-head">
+            <strong>${esc(d.name)} · ${d.total_hours??"—"} HL</strong>
+
+            <div class="admin-actions">
+              <button class="btn secondary" onclick="editDiploma(${ai},${di})">Editar</button>
+              <button class="btn danger" onclick="deleteDiploma(${ai},${di})">Eliminar</button>
+              <button class="btn success" onclick="addCourse(${ai},${di})">＋ Curso</button>
+            </div>
+          </div>
+
+          ${d.courses.map((c,ci)=>`
+            <div class="admin-course">
+              <span>${esc(c.name)} · ${c.hours??"—"} HL</span>
+
+              <div class="admin-actions">
+                <button class="btn secondary" onclick="editCourse(${ai},${di},${ci})">Editar</button>
+                <button class="btn danger" onclick="deleteCourse(${ai},${di},${ci})">Quitar</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("")}
+    </div>
+  `).join("")||`
+    <div class="empty">No hay áreas registradas.</div>
+  `;
+}
+
+/* BUSCADOR */
 
 $("search").addEventListener("input",()=>{
-
   selectedArea=null;
-
   renderAll();
 
   const q=$("search").value.trim().toLowerCase();
 
   if(q){
-
     const first=data.findIndex(a=>
       a.name.toLowerCase().includes(q)||
       a.diplomas.some(d=>
         d.name.toLowerCase().includes(q)||
-        d.courses.some(c=>
-          c.name.toLowerCase().includes(q)
-        )
+        d.courses.some(c=>c.name.toLowerCase().includes(q))
       )
     );
 
     if(first>=0){
-
       selectedArea=first;
-
       renderAll();
 
       document.querySelectorAll(".diploma-card").forEach(card=>{
-
         const text=card.textContent.toLowerCase();
-
-        if(text.includes(q)){
-          card.classList.add("open");
-        }
-
+        if(text.includes(q))card.classList.add("open");
       });
-
     }
-
   }
-
 });
 
-/* =====================================================
-   EXPORTAR E IMPORTAR
-   ===================================================== */
+/* EXPORTAR E IMPORTAR */
 
 $("exportData").onclick=()=>{
-
-  const blob=new Blob(
-    [JSON.stringify(data,null,2)],
-    {type:"application/json"}
-  );
-
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
-
   const a=document.createElement("a");
 
   a.href=url;
   a.download="rutas-aprendizaje-CONTINUA.json";
-
   a.click();
 
   URL.revokeObjectURL(url);
-
 };
 
-$("importButton").onclick=()=>{
-  $("importFile").click();
-};
+$("importButton").onclick=()=>{$("importFile").click()};
 
 $("importFile").onchange=async e=>{
-
   const file=e.target.files[0];
-
   if(!file)return;
 
   try{
-
     const imported=JSON.parse(await file.text());
 
-    if(!validData(imported)){
-      throw new Error("Formato inválido");
-    }
+    if(!validData(imported))throw new Error("Formato inválido");
 
     if(!confirm("¿Reemplazar toda la información actual?"))return;
 
     data=normalizeData(imported);
-
     save();
-
     alert("Información importada correctamente.");
-
   }catch(err){
-
     alert("No se pudo importar. Verifica el archivo JSON.");
-
   }
 
   e.target.value="";
-
 };
 
 $("resetData").onclick=()=>{
-
-  if(!confirm(
-    "¿Restaurar la información inicial? Se perderán los cambios locales."
-  ))return;
+  if(!confirm("¿Restaurar la información inicial? Se perderán los cambios locales."))return;
 
   data=normalizeData(clone(INITIAL_DATA));
-
   selectedArea=null;
-
   save();
-
   alert("Información inicial restaurada.");
-
 };
 
-/* =====================================================
-   INICIALIZACIÓN
-   ===================================================== */
+/* INICIALIZACIÓN */
 
 function renderAll(){
-
   renderStats();
   renderAreas();
   renderDiplomas();
   renderSelectors();
   renderAdmin();
-
 }
 
 renderAll();
-
 </script>
 
 </body>
