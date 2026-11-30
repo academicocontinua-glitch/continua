@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rutas de Aprendizaje | CONTINUA</title>
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/JARVIS%20IMAGEN%20(1).png">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/JARVIS%20IMAGEN%20(1).png">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -31,7 +30,7 @@ body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(
 button,input,select{font:inherit}
 button{cursor:pointer}
 
-/* BARRA SUPERIOR Y LOGOTIPOS */
+/* BARRA SUPERIOR: SOLO LOGO CONTINUA */
 
 .topbar{
   min-height:76px;
@@ -47,26 +46,42 @@ button{cursor:pointer}
   box-shadow:0 5px 20px #102e4e25;
 }
 
-.brand{display:flex;align-items:center;gap:15px}
-.brand-logos{display:flex;align-items:center;gap:12px}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.brand-logos{
+  display:flex;
+  align-items:center;
+}
 
 .brand-logos img{
   height:43px;
-  max-width:145px;
+  max-width:182px;
   width:auto;
   object-fit:contain;
   display:block;
   background:#FFFFFF;
-  padding:5px 9px;
-  border-radius:8px;
+  padding:6px 12px;
+  border-radius:9px;
   box-shadow:0 2px 8px rgba(0,0,0,.12);
-  transition:.2s;
 }
 
-.brand-logos img:hover{transform:scale(1.04)}
-.logo-divider{width:1px;height:35px;background:#ffffff55}
-.brand h1{margin:0;font-size:16px;font-weight:800;letter-spacing:.4px}
-.brand p{margin:4px 0 0;color:#C9DCEC;font-size:11px}
+.brand h1{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.brand p{
+  margin:4px 0 0;
+  color:#C9DCEC;
+  font-size:11px;
+}
+
 .top-actions{display:flex;gap:10px;align-items:center}
 
 .admin-button{
@@ -78,6 +93,7 @@ button{cursor:pointer}
   font-size:12px;
   font-weight:700;
 }
+
 .admin-button:hover{background:#ffffff25}
 
 /* PORTADA */
@@ -90,7 +106,7 @@ button{cursor:pointer}
   overflow:hidden;
 }
 
-/* LOGO JARVIS+ DIFUMINADO COMO MARCA DE AGUA */
+/* LOGO JARVIS DIFUMINADO COMO MARCA DE AGUA */
 
 .hero:after{
   content:"";
@@ -604,19 +620,14 @@ footer strong{color:#176EAA}
 @media(max-width:600px){
   .topbar{padding:10px 15px;min-height:68px}
   .brand{gap:9px}
-  .brand-logos{gap:7px}
-
   .brand-logos img{
     height:34px;
-    max-width:105px;
-    padding:4px 6px;
+    max-width:145px;
+    padding:4px 8px;
     border-radius:7px;
   }
-
-  .logo-divider{height:27px}
   .brand h1{font-size:11px}
   .brand p{font-size:9px}
-
   .admin-button{padding:9px;font-size:10px}
   .hero{padding:35px 22px}
   .container{padding:25px 15px 45px}
@@ -624,7 +635,6 @@ footer strong{color:#176EAA}
   .admin-grid{grid-template-columns:1fr}
   .diploma-head{align-items:flex-start}
   .diploma-meta{gap:5px}
-
   .step-content{align-items:flex-start;flex-direction:column}
   .step-hours{align-self:flex-start}
   .route-line{left:25px}
@@ -637,13 +647,9 @@ footer strong{color:#176EAA}
 
 <header class="topbar">
   <div class="brand">
+
+    <!-- SE MANTIENE ÚNICAMENTE EL LOGO DE CONTINUA -->
     <div class="brand-logos">
-      <img
-        src="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/JARVIS%20IMAGEN%20(1).png"
-        alt="Logo Jarvis"
-        onerror="this.style.display='none'"
-      >
-      <div class="logo-divider"></div>
       <img
         src="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/CONTINUA%20LOGO%20(1).png"
         alt="Logo CONTINUA"
@@ -792,9 +798,7 @@ footer strong{color:#176EAA}
 </footer>
 
 <script>
-/* =====================================================
-   BASE DE DATOS INICIAL DE RUTAS DE APRENDIZAJE
-   ===================================================== */
+/* BASE DE DATOS INICIAL */
 
 const INITIAL_DATA = [
 {
