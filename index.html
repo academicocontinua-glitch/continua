@@ -6,53 +6,50 @@
 <title>Rutas de Aprendizaje | CONTINUA</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root{
-  --navy:#102D4F;
-  --navy-dark:#091C32;
-  --navy-light:#1B4168;
-  --blue:#2685D8;
-  --cyan:#61B9E8;
-  --bg:#091525;
-  --card:#122A44;
-  --card2:#173653;
+  --navy:#12365A;
+  --navy2:#0C2948;
+  --blue:#1768A5;
+  --blue2:#2588C9;
+  --cyan:#57B8E8;
+  --bg:#F2F6FB;
   --white:#FFFFFF;
-  --text:#EAF2FC;
-  --muted:#A2B5CA;
-  --border:#2C4966;
-  --green:#36B982;
-  --red:#E46B73;
-  --shadow:0 12px 35px rgba(0,0,0,.25);
+  --text:#18334F;
+  --muted:#8293A7;
+  --border:#E1E9F1;
+  --green:#20A879;
+  --gold:#E8AC40;
+  --shadow:0 8px 28px rgba(24,55,88,.08);
 }
 
 *{box-sizing:border-box}
 
 body{
   margin:0;
-  min-height:100vh;
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
   color:var(--text);
-  background:
-    radial-gradient(ellipse at 15% 5%,#17395c 0%,transparent 40%),
-    radial-gradient(ellipse at 90% 85%,#102d4b 0%,transparent 38%),
-    var(--bg);
 }
 
 button,input,select{font:inherit}
+button{cursor:pointer}
 
-header{
-  background:linear-gradient(120deg,#091C32,#12365A,#19446D);
-  border-bottom:1px solid #47749c55;
-  box-shadow:0 8px 30px #00000035;
-}
+/* BARRA SUPERIOR Y LOGOTIPOS */
 
-.header-top{
-  max-width:1450px;
-  margin:auto;
-  padding:24px 30px;
+.topbar{
+  min-height:76px;
+  padding:0 5%;
+  background:linear-gradient(110deg,#102E4E,#194A76);
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:20px;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 5px 20px #102e4e25;
 }
 
 .brand{
@@ -61,575 +58,1017 @@ header{
   gap:15px;
 }
 
-.brand-icon{
-  width:54px;
-  height:54px;
-  border:1px solid #ffffff65;
-  border-radius:15px;
-  display:grid;
-  place-items:center;
-  background:#ffffff12;
-  font-size:27px;
+.brand-logos{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-logos img{
+  height:43px;
+  max-width:125px;
+  width:auto;
+  object-fit:contain;
+  display:block;
+  transition:.2s;
+}
+
+.brand-logos img:hover{
+  transform:scale(1.04);
+}
+
+.logo-divider{
+  width:1px;
+  height:35px;
+  background:#ffffff55;
 }
 
 .brand h1{
-  font-size:20px;
   margin:0;
-  letter-spacing:.5px;
-  color:white;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:.4px;
 }
 
 .brand p{
-  margin:5px 0 0;
-  color:#C5D9EC;
-  font-size:13px;
+  margin:4px 0 0;
+  color:#C9DCEC;
+  font-size:11px;
 }
 
-.mode-btn{
-  border:1px solid #80A7CA;
+.top-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.admin-button{
+  border:1px solid #ffffff50;
   background:#ffffff12;
   color:white;
-  padding:12px 17px;
-  border-radius:11px;
-  cursor:pointer;
+  border-radius:10px;
+  padding:11px 15px;
+  font-size:12px;
   font-weight:700;
-  transition:.2s;
 }
 
-.mode-btn:hover{background:#ffffff25}
+.admin-button:hover{background:#ffffff25}
+
+/* PORTADA */
 
 .hero{
-  max-width:1450px;
+  background:linear-gradient(115deg,#12365A,#1A527F);
+  color:white;
+  padding:48px 7% 55px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"✦";
+  position:absolute;
+  right:9%;
+  top:-65px;
+  font-size:300px;
+  color:#ffffff09;
+  transform:rotate(15deg);
+}
+
+.hero-content{
+  max-width:1100px;
   margin:auto;
-  padding:20px 30px 40px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 12px;
+  border-radius:30px;
+  background:#ffffff16;
+  border:1px solid #ffffff30;
+  color:#C9E7FA;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.8px;
 }
 
 .hero h2{
-  font-size:clamp(27px,4vw,43px);
-  margin:0 0 12px;
-  color:white;
-  font-weight:750;
+  margin:19px 0 12px;
+  font-size:clamp(30px,4.5vw,47px);
+  font-weight:800;
+  letter-spacing:-1.5px;
 }
 
 .hero p{
-  color:#D1E0EF;
-  font-size:16px;
-  line-height:1.7;
-  max-width:850px;
   margin:0;
+  max-width:690px;
+  color:#D7E7F5;
+  line-height:1.8;
+  font-size:14px;
 }
 
-main{
-  max-width:1450px;
+.hero-stats{
+  display:flex;
+  gap:30px;
+  margin-top:28px;
+  flex-wrap:wrap;
+}
+
+.stat{
+  border-left:2px solid #6BC3EC;
+  padding-left:12px;
+}
+
+.stat strong{
+  display:block;
+  font-size:21px;
+}
+
+.stat span{
+  font-size:11px;
+  color:#C7DCEC;
+}
+
+/* CONTENIDO */
+
+.container{
+  max-width:1200px;
   margin:auto;
-  padding:30px;
+  padding:35px 24px 65px;
 }
 
-.toolbar{
+.section-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
   gap:15px;
-  margin-bottom:23px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
 }
 
-.toolbar h3{
-  margin:0;
+.section-head h3{
   font-size:21px;
+  margin:0;
+}
+
+.section-head p{
+  font-size:12px;
+  color:var(--muted);
+  margin:6px 0 0;
+}
+
+.search-wrap{
+  position:relative;
+  width:min(100%,350px);
+}
+
+.search-wrap span{
+  position:absolute;
+  left:14px;
+  top:13px;
+  color:#8496AA;
 }
 
 .search{
-  width:min(100%,400px);
-  padding:13px 16px;
+  width:100%;
+  padding:13px 15px 13px 40px;
+  background:white;
   border:1px solid var(--border);
   border-radius:12px;
-  background:#112943;
-  color:white;
   outline:none;
-}
-
-.search::placeholder{color:#A5B8CC}
-
-.search:focus,
-.field input:focus,
-.field select:focus{
-  border-color:var(--cyan);
-  box-shadow:0 0 0 3px #61B9E822;
-}
-
-.area-list{
-  display:grid;
-  gap:13px;
-}
-
-.area{
-  background:rgba(18,42,68,.94);
-  border:1px solid var(--border);
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:0 5px 20px #00000017;
+  font-size:13px;
+  color:var(--text);
   transition:.2s;
 }
 
-.area-head{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:18px 20px;
-  cursor:pointer;
+.search:focus{
+  border-color:var(--blue2);
+  box-shadow:0 0 0 3px #2588c91b;
 }
 
-.area-head:hover{background:#1B4168}
+/* ÁREAS */
+
+.area-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.area-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:21px;
+  cursor:pointer;
+  transition:.25s;
+  position:relative;
+  overflow:hidden;
+  min-height:154px;
+}
+
+.area-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+  border-color:#9AC8E7;
+}
+
+.area-card.selected{
+  border:2px solid var(--blue2);
+  background:#F6FBFF;
+}
+
+.area-card:after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-30px;
+  bottom:-40px;
+  background:#EAF5FC;
+  border-radius:50%;
+}
 
 .area-icon{
-  height:44px;
-  width:44px;
-  flex-shrink:0;
-  border-radius:12px;
+  height:43px;
+  width:43px;
   display:grid;
   place-items:center;
-  background:#173F64;
-  color:#72C8F5;
-  border:1px solid #37688e;
-  font-weight:800;
-}
-
-.area-title{flex:1}
-
-.area-title strong{
-  display:block;
-  font-size:15px;
-  color:white;
-}
-
-.area-title small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:12px;
-}
-
-.chevron{
+  border-radius:12px;
+  background:#EAF4FB;
+  color:#1975B4;
   font-size:21px;
-  color:#8DCBF0;
+  margin-bottom:14px;
+}
+
+.area-card h4{
+  margin:0 0 7px;
+  font-size:14px;
+  font-weight:800;
+  position:relative;
+  z-index:1;
+}
+
+.area-card small{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.area-arrow{
+  position:absolute;
+  right:18px;
+  top:22px;
+  color:#A3B5C7;
+  z-index:2;
+}
+
+/* DETALLE DE RUTAS */
+
+.detail-section{
+  display:none;
+  margin-top:35px;
+  animation:fadeUp .4s ease;
+}
+
+.detail-section.visible{display:block}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.detail-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:19px;
+}
+
+.detail-title h3{
+  margin:0;
+  font-size:20px;
+}
+
+.detail-title p{
+  color:var(--muted);
+  font-size:12px;
+  margin:6px 0 0;
+}
+
+.diploma-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  margin-bottom:16px;
+  overflow:hidden;
+  box-shadow:0 3px 15px #163c5b08;
+}
+
+.diploma-head{
+  padding:19px 21px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  cursor:pointer;
   transition:.2s;
 }
 
-.area.open .chevron{transform:rotate(180deg)}
+.diploma-head:hover{background:#F8FBFE}
 
-.area-content{
-  display:none;
-  padding:18px;
-  background:#0C2036;
-  border-top:1px solid var(--border);
-}
-
-.area.open .area-content{display:block}
-
-.diploma{
-  border:1px solid var(--border);
-  background:#132D48;
-  border-radius:12px;
-  margin-bottom:13px;
-  overflow:hidden;
-}
-
-.diploma:last-child{margin-bottom:0}
-
-.diploma-head{
+.diploma-heading{
   display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:15px;
-  padding:16px;
+  align-items:center;
+  gap:13px;
+  flex:1;
 }
 
-.diploma h4{
+.diploma-symbol{
+  height:44px;
+  width:44px;
+  min-width:44px;
+  border-radius:12px;
+  background:#FFF5E2;
+  color:#C58B25;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+
+.diploma-heading h4{
   margin:0;
   font-size:14px;
   line-height:1.5;
-  color:white;
 }
 
-.total{
-  white-space:nowrap;
-  background:#17436A;
-  color:#82CCF4;
-  border:1px solid #326D9A;
-  padding:6px 9px;
+.diploma-heading p{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.diploma-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.total-hours{
+  background:#EAF4FB;
+  color:#17689E;
+  padding:8px 11px;
   border-radius:8px;
   font-size:11px;
-  font-weight:750;
+  font-weight:800;
+  white-space:nowrap;
 }
 
-.courses{padding:0 16px 13px}
+.expand{
+  color:#8298AD;
+  transition:.3s;
+}
 
-.course{
+.diploma-card.open .expand{transform:rotate(180deg)}
+
+.diploma-body{
+  display:none;
+  padding:23px;
+  background:#F9FBFD;
+  border-top:1px solid var(--border);
+}
+
+.diploma-card.open .diploma-body{
+  display:block;
+  animation:fadeUp .3s ease;
+}
+
+/* RUTA ANIMADA */
+
+.route{
+  max-width:790px;
+  margin:0 auto;
+  position:relative;
+  padding:8px 0;
+}
+
+.route-line{
+  position:absolute;
+  left:25px;
+  top:30px;
+  bottom:54px;
+  width:3px;
+  background:#D7E5EF;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+.route-line:after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:0;
+  background:linear-gradient(#38A5D9,#1A72AF,#E7B44E);
+  animation:drawLine 1.7s ease forwards;
+}
+
+@keyframes drawLine{
+  to{height:100%}
+}
+
+.route-step{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  margin-bottom:23px;
+  opacity:0;
+  animation:stepIn .5s ease forwards;
+}
+
+.route-step:nth-child(2){animation-delay:.12s}
+.route-step:nth-child(3){animation-delay:.25s}
+.route-step:nth-child(4){animation-delay:.38s}
+.route-step:nth-child(5){animation-delay:.51s}
+.route-step:nth-child(6){animation-delay:.64s}
+.route-step:nth-child(7){animation-delay:.77s}
+.route-step:nth-child(8){animation-delay:.90s}
+.route-step:nth-child(9){animation-delay:1.03s}
+
+@keyframes stepIn{
+  from{opacity:0;transform:translateX(-12px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+.step-number{
+  height:52px;
+  width:52px;
+  min-width:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:white;
+  border:2px solid #65B4DF;
+  color:#1875B1;
+  font-weight:800;
+  font-size:14px;
+  z-index:2;
+  box-shadow:0 3px 10px #1c66921c;
+}
+
+.step-content{
+  flex:1;
+  background:white;
+  border:1px solid #E0EAF2;
+  border-radius:12px;
+  padding:13px 16px;
+  min-height:52px;
   display:flex;
   justify-content:space-between;
-  align-items:flex-start;
-  gap:15px;
-  padding:11px 0;
-  border-top:1px solid #29435D;
-  font-size:13px;
-  line-height:1.5;
+  align-items:center;
+  gap:12px;
 }
 
-.course-name{flex:1}
+.step-content strong{
+  font-size:12px;
+  line-height:1.6;
+  font-weight:700;
+}
 
-.hours{
+.step-content small{
+  display:block;
+  font-size:10px;
+  color:#91A0B0;
+  margin-top:4px;
+}
+
+.step-hours{
   white-space:nowrap;
-  font-size:11px;
-  color:#83CCF3;
-  background:#17436A;
-  border:1px solid #326D9A;
+  color:#1774AF;
+  background:#EAF5FC;
   border-radius:7px;
-  padding:5px 8px;
-  font-weight:750;
+  padding:7px 9px;
+  font-size:10px;
+  font-weight:800;
 }
+
+.route-final{
+  position:relative;
+  display:flex;
+  gap:17px;
+  align-items:center;
+  margin-top:8px;
+  opacity:0;
+  animation:stepIn .7s 1.15s ease forwards;
+}
+
+.final-icon{
+  width:54px;
+  height:54px;
+  min-width:54px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#F4D58A,#D99D35);
+  border:4px solid #FFF2D3;
+  border-radius:50%;
+  font-size:25px;
+  color:white;
+  z-index:2;
+  box-shadow:0 5px 16px #D9A44345;
+}
+
+.final-card{
+  flex:1;
+  background:linear-gradient(115deg,#143A5E,#1C5A85);
+  color:white;
+  padding:19px;
+  border-radius:14px;
+  box-shadow:0 8px 22px #163C5B20;
+}
+
+.final-card span{
+  font-size:9px;
+  font-weight:800;
+  color:#F7D68F;
+  letter-spacing:1.5px;
+}
+
+.final-card h4{
+  font-size:15px;
+  line-height:1.5;
+  margin:7px 0;
+}
+
+.final-card p{
+  font-size:10px;
+  color:#D0E4F4;
+  margin:0;
+}
+
+.final-stamp{
+  display:inline-flex;
+  margin-top:12px;
+  background:#ffffff1c;
+  border:1px solid #ffffff40;
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:10px;
+  font-weight:800;
+}
+
+/* MENSAJES */
 
 .empty{
   padding:35px;
+  background:white;
+  border:1px dashed #C9D7E4;
+  color:var(--muted);
   text-align:center;
-  color:var(--muted);
-  background:#10263E;
-  border:1px dashed var(--border);
-  border-radius:12px;
-}
-
-/* ADMINISTRADOR */
-
-.panel{
-  display:none;
-  background:#112943;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:25px;
-  box-shadow:var(--shadow);
-}
-
-.panel.active{display:block}
-
-.panel h2{margin:0 0 6px}
-
-.sub{
-  color:var(--muted);
+  border-radius:14px;
   font-size:13px;
-  margin:0 0 22px;
 }
+
+/* PANEL PROGRAMADOR */
+
+.admin-panel{
+  display:none;
+  margin-top:30px;
+}
+
+.admin-panel.active{display:block}
+
+.admin-top{
+  background:linear-gradient(110deg,#12365A,#1A527F);
+  color:white;
+  padding:27px;
+  border-radius:17px;
+  margin-bottom:20px;
+}
+
+.admin-top h2{margin:0 0 7px;font-size:22px}
+.admin-top p{margin:0;color:#D0E4F4;font-size:12px}
 
 .admin-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:25px;
+  gap:17px;
 }
 
 .admin-box{
-  background:#0D2239;
-  padding:19px;
+  background:white;
   border:1px solid var(--border);
-  border-radius:13px;
+  padding:22px;
+  border-radius:15px;
 }
 
 .admin-box h3{
-  font-size:16px;
   margin:0 0 17px;
+  font-size:15px;
 }
 
-.field{
-  display:grid;
-  gap:7px;
-  margin-bottom:13px;
-}
+.field{margin-bottom:13px}
 
 .field label{
-  font-size:12px;
+  display:block;
+  font-size:11px;
   font-weight:700;
-  color:#B9CDE0;
+  margin-bottom:7px;
+  color:#60768B;
 }
 
-.field input,
-.field select{
+.field input,.field select{
   width:100%;
-  padding:12px;
   border:1px solid var(--border);
   border-radius:9px;
-  background:#102A44;
-  color:white;
+  padding:12px;
   outline:none;
+  background:#FBFDFF;
+  font-size:12px;
+  color:var(--text);
 }
 
+.field input:focus,.field select:focus{border-color:var(--blue2)}
+
 .btn{
-  border:0;
-  border-radius:9px;
   padding:10px 14px;
-  font-weight:700;
-  cursor:pointer;
-  font-size:12px;
+  border:0;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
   transition:.2s;
 }
 
-.btn:hover{filter:brightness(1.15)}
+.btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+.primary{background:#176EAA;color:white}
+.secondary{background:#EAF2F8;color:#31546F}
+.danger{background:#FCEBED;color:#B8414E}
+.success{background:#E5F7EF;color:#19875C}
 
-.primary{
-  background:#237CC6;
-  color:white;
-}
-
-.secondary{
-  background:#254764;
-  color:#E6F2FF;
-}
-
-.success{
-  background:#164638;
-  color:#78E4B6;
-}
-
-.danger{
-  background:#522D37;
-  color:#FFB3B9;
-}
-
-.admin-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
+.admin-tree{margin-top:28px}
 
 .admin-area{
   border:1px solid var(--border);
-  border-radius:12px;
-  margin-top:13px;
+  border-radius:13px;
+  margin-bottom:13px;
   overflow:hidden;
+  background:white;
 }
 
 .admin-area-head{
+  padding:14px 17px;
+  background:#EAF3FA;
   display:flex;
   justify-content:space-between;
-  gap:12px;
   align-items:center;
-  padding:13px;
-  background:#183957;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
-.admin-area-head strong{font-size:14px}
+.admin-area-head strong{font-size:13px}
 
 .admin-diploma{
-  padding:14px;
+  padding:16px;
   border-top:1px solid var(--border);
 }
 
 .admin-diploma-head{
   display:flex;
   justify-content:space-between;
-  gap:10px;
   align-items:center;
+  gap:10px;
   flex-wrap:wrap;
 }
 
-.admin-diploma-head strong{font-size:13px}
+.admin-diploma-head strong{font-size:12px}
 
-.admin-course-row{
+.admin-course{
+  padding:10px 0;
+  border-bottom:1px solid #EDF1F5;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  padding:9px 0;
-  border-top:1px solid #29435D;
-  font-size:12px;
   flex-wrap:wrap;
+  font-size:11px;
 }
 
-.admin-course-row:first-of-type{margin-top:12px}
-
-.muted{color:var(--muted)}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
 
 .notice{
-  background:#352E1D;
-  color:#FFDF91;
-  border:1px solid #79602C;
+  background:#FFF8E8;
+  border:1px solid #F0DEB6;
+  color:#8D6927;
   padding:13px;
   border-radius:10px;
-  font-size:12px;
+  font-size:11px;
   line-height:1.6;
+  margin-bottom:20px;
 }
 
-.divider{
-  border:0;
-  border-top:1px solid var(--border);
-  margin:24px 0;
+.admin-footer{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:23px;
 }
 
 .hidden{display:none!important}
 
+/* PIE DE PÁGINA */
+
 footer{
-  max-width:1450px;
-  margin:25px auto 0;
-  padding:25px 30px 35px;
-  border-top:1px solid var(--border);
   text-align:center;
-  color:#A3B9D0;
-  font-size:12px;
-  line-height:1.8;
+  padding:25px;
+  color:#8293A7;
+  font-size:11px;
+  border-top:1px solid var(--border);
+  background:white;
 }
 
-footer strong{color:#68C6F3}
+footer strong{color:#176EAA}
 
-@media(max-width:750px){
-  .header-top{padding:18px}
-  .hero{padding:15px 18px 28px}
-  main{padding:22px 15px}
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .area-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  .topbar{
+    padding:10px 15px;
+    min-height:68px;
+  }
+
+  .brand{
+    gap:9px;
+  }
+
+  .brand-logos{
+    gap:7px;
+  }
+
+  .brand-logos img{
+    height:32px;
+    max-width:85px;
+  }
+
+  .logo-divider{
+    height:27px;
+  }
+
+  .brand h1{font-size:11px}
+  .brand p{font-size:9px}
+
+  .admin-button{
+    padding:9px;
+    font-size:10px;
+  }
+
+  .hero{padding:35px 22px}
+  .container{padding:25px 15px 45px}
+  .area-grid{grid-template-columns:1fr}
   .admin-grid{grid-template-columns:1fr}
-  .diploma-head{flex-direction:column}
-  .header-top{align-items:flex-start}
-  .brand h1{font-size:15px}
-  .mode-btn{font-size:11px;padding:10px}
+  .diploma-head{align-items:flex-start}
+  .diploma-meta{gap:5px}
+
+  .step-content{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .step-hours{align-self:flex-start}
+  .route-line{left:25px}
+  .hero-stats{gap:18px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <div class="brand-icon">✦</div>
-      <div>
-        <h1>RUTAS DE APRENDIZAJE</h1>
-        <p>Portal de consulta · Equipo comercial</p>
-      </div>
+<header class="topbar">
+
+  <div class="brand">
+
+    <!-- LOGOTIPOS JARVIS Y CONTINUA -->
+    <div class="brand-logos">
+
+      <img
+        src="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/JARVIS%20IMAGEN%20(1).png"
+        alt="Logo Jarvis"
+        onerror="this.style.display='none'"
+      >
+
+      <div class="logo-divider"></div>
+
+      <img
+        src="https://raw.githubusercontent.com/academicocontinua-glitch/continua/main/CONTINUA%20LOGO%20(1).png"
+        alt="Logo CONTINUA"
+        onerror="this.style.display='none'"
+      >
+
     </div>
 
-    <button class="mode-btn" id="modeBtn">
+    <div>
+      <h1>RUTAS DE APRENDIZAJE</h1>
+      <p>CONTINUA · Equipo comercial</p>
+    </div>
+
+  </div>
+
+  <div class="top-actions">
+    <button class="admin-button" id="adminButton">
       ⚙ Modo programador
     </button>
   </div>
 
-  <section class="hero">
-    <h2>Conecta cursos, construye tu ruta.</h2>
-    <p>
-      Explora las áreas de aprendizaje, conoce los diplomas disponibles
-      y revisa los cursos que conforman cada ruta, junto con sus horas lectivas.
-    </p>
-  </section>
 </header>
 
-<main>
+<section class="hero" id="hero">
 
-<section id="commercial">
+  <div class="hero-content">
 
-  <div class="toolbar">
-    <h3>Áreas de aprendizaje</h3>
-    <input
-      class="search"
-      id="search"
-      placeholder="Buscar área, diploma o curso..."
-    >
+    <div class="hero-label">✦ PORTAL DE CONSULTA COMERCIAL</div>
+
+    <h2>Conecta cursos.<br>Construye tu ruta.</h2>
+
+    <p>
+      Descubre las oportunidades de aprendizaje, identifica los cursos que
+      conforman cada ruta y conoce los diplomas disponibles para tus clientes.
+    </p>
+
+    <div class="hero-stats">
+
+      <div class="stat">
+        <strong id="statAreas">0</strong>
+        <span>Áreas de aprendizaje</span>
+      </div>
+
+      <div class="stat">
+        <strong id="statDiplomas">0</strong>
+        <span>Diplomas disponibles</span>
+      </div>
+
+      <div class="stat">
+        <strong id="statCourses">0</strong>
+        <span>Cursos registrados</span>
+      </div>
+
+    </div>
+
   </div>
-
-  <div class="area-list" id="areaList"></div>
 
 </section>
 
-<section id="admin" class="panel">
+<main class="container">
 
-  <h2>Panel de programación</h2>
-  <p class="sub">
-    Administración de áreas, diplomas y cursos de las rutas de aprendizaje.
-  </p>
+<section id="commercial">
 
-  <div class="notice">
-    Los cambios de esta versión se guardan en el navegador actual.
-    Para compartir las modificaciones con todo el equipo comercial
-    será necesario conectar una base de datos y autenticación segura.
+  <div class="section-head">
+
+    <div>
+      <h3>Explora nuestras áreas</h3>
+      <p>Selecciona una especialidad para descubrir sus rutas de aprendizaje.</p>
+    </div>
+
+    <div class="search-wrap">
+      <span>⌕</span>
+      <input
+        class="search"
+        id="search"
+        placeholder="Buscar área, diploma o curso..."
+      >
+    </div>
+
   </div>
 
-  <div class="admin-grid" style="margin-top:22px">
+  <div class="area-grid" id="areaGrid"></div>
+
+  <section class="detail-section" id="detailSection">
+
+    <div class="detail-title">
+
+      <div>
+        <h3 id="selectedAreaTitle">Área seleccionada</h3>
+        <p>Selecciona un diploma para visualizar su ruta de aprendizaje.</p>
+      </div>
+
+      <button class="btn secondary" id="closeArea">
+        ✕ Cerrar área
+      </button>
+
+    </div>
+
+    <div id="diplomaList"></div>
+
+  </section>
+
+</section>
+
+<section class="admin-panel" id="adminPanel">
+
+  <div class="admin-top">
+    <h2>Panel de programación</h2>
+    <p>Gestiona las áreas, diplomas y cursos del portal de aprendizaje.</p>
+  </div>
+
+  <div class="notice">
+    Los cambios se guardan en el almacenamiento local de este navegador.
+    Para compartirlos automáticamente con todo el equipo comercial,
+    se necesitará una base de datos centralizada.
+  </div>
+
+  <div class="admin-grid">
 
     <div class="admin-box">
-      <h3>Crear nueva área</h3>
+
+      <h3>＋ Nueva área de aprendizaje</h3>
 
       <div class="field">
         <label>Nombre del área</label>
-        <input id="newAreaName" placeholder="Ej. ODONTOLOGÍA">
+        <input id="areaName" placeholder="Ej. ODONTOLOGÍA">
       </div>
 
-      <button class="btn primary" id="addArea">
-        ＋ Agregar área
+      <button class="btn primary" id="createArea">
+        Crear área
       </button>
+
     </div>
 
     <div class="admin-box">
-      <h3>Crear diploma y primer curso</h3>
+
+      <h3>＋ Nuevo diploma y curso</h3>
 
       <div class="field">
-        <label>Área</label>
-        <select id="targetArea"></select>
+        <label>Área de aprendizaje</label>
+        <select id="diplomaArea"></select>
       </div>
 
       <div class="field">
         <label>Nombre del diploma</label>
-        <input id="newDiplomaName" placeholder="Nombre del diploma">
+        <input id="diplomaName" placeholder="Nombre del diploma">
       </div>
 
       <div class="field">
         <label>Total de horas lectivas del diploma</label>
-        <input id="newDiplomaHours" type="number" min="0">
+        <input id="diplomaTotal" type="number" min="0" placeholder="Ej. 192">
       </div>
 
       <div class="field">
         <label>Nombre del curso</label>
-        <input id="newCourseName" placeholder="Nombre del curso">
+        <input id="courseName" placeholder="Nombre del curso">
       </div>
 
       <div class="field">
         <label>Horas lectivas (HL)</label>
-        <input id="newCourseHours" type="number" min="0">
+        <input id="courseHours" type="number" min="0" placeholder="Ej. 96">
       </div>
 
-      <button class="btn primary" id="addDiploma">
-        ＋ Crear diploma
+      <button class="btn primary" id="createDiploma">
+        Crear diploma y curso
       </button>
+
     </div>
 
   </div>
 
-  <hr class="divider">
+  <div class="admin-tree">
 
-  <div class="toolbar">
-    <h3>Contenido existente</h3>
-    <span class="muted">Editar o eliminar elementos</span>
+    <div class="section-head">
+      <div>
+        <h3>Contenido del portal</h3>
+        <p>Administra los elementos existentes.</p>
+      </div>
+    </div>
+
+    <div id="adminTree"></div>
+
   </div>
 
-  <div id="adminTree"></div>
+  <div class="admin-footer">
 
-  <hr class="divider">
-
-  <div class="admin-actions">
     <button class="btn secondary" id="exportData">
-      Exportar respaldo JSON
+      ↓ Exportar respaldo
     </button>
 
     <button class="btn secondary" id="importButton">
-      Importar respaldo JSON
+      ↑ Importar respaldo
     </button>
 
-    <input
-      type="file"
-      id="importFile"
-      accept=".json,application/json"
-      hidden
-    >
+    <input type="file" id="importFile" accept=".json" hidden>
 
-    <button class="btn secondary" id="resetData">
+    <button class="btn danger" id="resetData">
       Restaurar información inicial
     </button>
 
     <button class="btn success" id="backCommercial">
       Volver al portal comercial
     </button>
+
   </div>
 
 </section>
@@ -637,8 +1076,7 @@ footer strong{color:#68C6F3}
 </main>
 
 <footer>
-  Portal de Rutas de Aprendizaje · Equipo comercial
-  <br>
+  Portal de Rutas de Aprendizaje · Equipo comercial<br>
   Una creación de: <strong>Lázaro Purizaca</strong>
 </footer>
 
@@ -650,772 +1088,1083 @@ footer strong{color:#68C6F3}
 
 const INITIAL_DATA = [
 {
-"name":"TALENTO HUMANO Y COMUNICACION",
-"diplomas":[
+name:"TALENTO HUMANO Y COMUNICACIÓN",
+icon:"👥",
+diplomas:[
 {
-"name":"Diploma en Nuevas Tendencias en la Gestión del Talento",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa Ejecutivo en People Analytics para la gestión del talento humano","hours":64},
-{"name":"Curso de Especialización/Programa Ejecutivo en Metodologías Ágiles e Innovación","hours":64},
-{"name":"Curso de especialización en Gestión Humana para contextos de cambio y la transformación digital (anterior)","hours":64},
-{"name":"Programa Ejecutivo en Gestión del Talento Humano para la Transformación Digital (obligatorio)","hours":64},
-{"name":"Curso en People Analytics","hours":24}
-]
-},
+name:"Diploma en Nuevas Tendencias en la Gestión del Talento",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa Ejecutivo en People Analytics para la gestión del talento humano",64],
+["Curso de Especialización/Programa Ejecutivo en Metodologías Ágiles e Innovación",64],
+["Curso de especialización en Gestión Humana para contextos de cambio y la transformación digital (anterior)",64],
+["Programa Ejecutivo en Gestión del Talento Humano para la Transformación Digital (obligatorio)",64],
+["Curso en People Analytics",24]
+]},
 {
-"name":"Diploma en Analytics and Automation for Talent Management",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización en Automatización y Digitalización (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en People Analytics para la gestión del talento humano","hours":64},
-{"name":"Curso de especialización en Automatización de Procesos (anterior)","hours":64},
-{"name":"Programa ejecutivo en automatización de procesos empresariales (obligatorio)","hours":64}
-]
-},
+name:"Diploma en Analytics and Automation for Talent Management",
+total_hours:192,
+courses:[
+["Curso de especialización en Automatización y Digitalización (anterior)",64],
+["Curso de especialización/Programa ejecutivo en People Analytics para la gestión del talento humano",64],
+["Curso de especialización en Automatización de Procesos (anterior)",64],
+["Programa ejecutivo en automatización de procesos empresariales (obligatorio)",64]
+]},
 {
-"name":"Diploma en Gestión de Personas en el Sector Público",
-"total_hours":136,
-"courses":[
-{"name":"Programa ejecutivo en Sistema Administrativo de Gestión de Recursos Humanos","hours":80},
-{"name":"Curso de Clima y Cultura Organizacional","hours":24},
-{"name":"Curso especializado en Regímenes Laborales en el Sector Público","hours":32}
-]
-},
+name:"Diploma en Gestión de Personas en el Sector Público",
+total_hours:136,
+courses:[
+["Programa ejecutivo en Sistema Administrativo de Gestión de Recursos Humanos",80],
+["Curso de Clima y Cultura Organizacional",24],
+["Curso especializado en Regímenes Laborales en el Sector Público",32]
+]},
 {
-"name":"Diploma en Competencias de Liderazgo",
-"total_hours":152,
-"courses":[
-{"name":"Programa Ejecutivo en Habilidades Blandas para el Futuro del Trabajo","hours":96},
-{"name":"Programa en Liderazgo para la Transformación 2.0 (con CAF) (anterior)","hours":120},
-{"name":"Curso en Comunicación Persuasiva","hours":32},
-{"name":"Curso en Liderazgo para equipos de alto rendimiento (anterior)","hours":24},
-{"name":"Curso en gestión de equipos de alto rendimiento","hours":24},
-{"name":"Programa ejecutivo en Coaching","hours":96},
-{"name":"Programa en Liderazgo para la Transformación 2.0 (con CAF)","hours":110}
-]
-},
+name:"Diploma en Competencias de Liderazgo",
+total_hours:152,
+courses:[
+["Programa Ejecutivo en Habilidades Blandas para el Futuro del Trabajo",96],
+["Programa en Liderazgo para la Transformación 2.0 (con CAF) (anterior)",120],
+["Curso en Comunicación Persuasiva",32],
+["Curso en Liderazgo para equipos de alto rendimiento (anterior)",24],
+["Curso en gestión de equipos de alto rendimiento",24],
+["Programa ejecutivo en Coaching",96],
+["Programa en Liderazgo para la Transformación 2.0 (con CAF)",110]
+]},
 {
-"name":"Diploma en Habilidades para la Competitividad Profesional",
-"total_hours":160,
-"courses":[
-{"name":"Programa Ejecutivo en Habilidades Blandas para el Futuro del Trabajo","hours":96},
-{"name":"Curso de Especialización en Outplacement y Recolocación Laboral (obligatorio)","hours":32},
-{"name":"Curso en Comunicación Persuasiva","hours":32},
-{"name":"Programa en Liderazgo para la Transformación 2.0 (con CAF) (anterior)","hours":120},
-{"name":"Programa en Liderazgo para la Transformación 2.0 (con CAF)","hours":110}
-]
-},
+name:"Diploma en Habilidades para la Competitividad Profesional",
+total_hours:160,
+courses:[
+["Programa Ejecutivo en Habilidades Blandas para el Futuro del Trabajo",96],
+["Curso de Especialización en Outplacement y Recolocación Laboral (obligatorio)",32],
+["Curso en Comunicación Persuasiva",32],
+["Programa en Liderazgo para la Transformación 2.0 (con CAF) (anterior)",120],
+["Programa en Liderazgo para la Transformación 2.0 (con CAF)",110]
+]},
 {
-"name":"Diploma en Habilidades para la Comunicación Efectiva",
-"total_hours":160,
-"courses":[
-{"name":"Programa Ejecutivo en Storytelling para Líderes y Emprendedores","hours":64},
-{"name":"Programa Ejecutivo en Gestión de Riesgo Reputacional y Manejo de Crisis","hours":64},
-{"name":"Curso en Comunicación Persuasiva","hours":32},
-{"name":"Programa Ejecutivo en Trafficker Digital","hours":96},
-{"name":"Taller de Periodismo Deportivo en la Era del Streaming y las Redes Sociales","hours":12}
-]
-}
-]
-},
-
+name:"Diploma en Habilidades para la Comunicación Efectiva",
+total_hours:160,
+courses:[
+["Programa Ejecutivo en Storytelling para Líderes y Emprendedores",64],
+["Programa Ejecutivo en Gestión de Riesgo Reputacional y Manejo de Crisis",64],
+["Curso en Comunicación Persuasiva",32],
+["Programa Ejecutivo en Trafficker Digital",96],
+["Taller de Periodismo Deportivo en la Era del Streaming y las Redes Sociales",12]
+]}
+]},
 {
-"name":"EDUCACIÓN",
-"diplomas":[
+name:"EDUCACIÓN",
+icon:"🎓",
+diplomas:[
 {
-"name":"Diploma en Educación Digital",
-"total_hours":160,
-"courses":[
-{"name":"Curso de Especialización en Virtualización de Programas Educativos (anterior)","hours":64},
-{"name":"Curso de Especialización/Programa ejecutivo en Docencia Digital (obligatorio)","hours":64},
-{"name":"Curso de Especialización en Mobile Learning","hours":64},
-{"name":"Curso de Especialización en Evaluación Virtual","hours":64},
-{"name":"Curso de Especialización en Transformación Digital en la Educación Superior","hours":64},
-{"name":"Programa ejecutivo en desarrollo de contenidos para la educación virtual (anterior)","hours":64},
-{"name":"Programa ejecutivo en desarrollo de contenidos para la formación virtual (anterior)","hours":64},
-{"name":"Curso de Inteligencia Artificial para Docentes","hours":32},
-{"name":"Programa ejecutivo en desarrollo de contenidos para la formación virtual con Inteligencia Artificial","hours":64}
-]
-},
+name:"Diploma en Educación Digital",
+total_hours:160,
+courses:[
+["Curso de Especialización en Virtualización de Programas Educativos (anterior)",64],
+["Curso de Especialización/Programa ejecutivo en Docencia Digital (obligatorio)",64],
+["Curso de Especialización en Mobile Learning",64],
+["Curso de Especialización en Evaluación Virtual",64],
+["Curso de Especialización en Transformación Digital en la Educación Superior",64],
+["Programa ejecutivo en desarrollo de contenidos para la educación virtual (anterior)",64],
+["Programa ejecutivo en desarrollo de contenidos para la formación virtual (anterior)",64],
+["Curso de Inteligencia Artificial para Docentes",32],
+["Programa ejecutivo en desarrollo de contenidos para la formación virtual con Inteligencia Artificial",64]
+]},
 {
-"name":"Diploma en Liderazgo y gestión de equipos en instituciones educativas",
-"total_hours":184,
-"courses":[
-{"name":"Curso de Especialización/Programa ejecutivo en Dirección y Gestión Educativa (obligatorio) (anterior)","hours":64},
-{"name":"Curso de Especialización/Programa ejecutivo en metodologías ágiles e innovación","hours":64},
-{"name":"Programa ejecutivo en Bienestar y Gestión del Talento","hours":64},
-{"name":"Curso en Liderazgo para equipos de alto rendimiento (anterior)","hours":24},
-{"name":"Curso en gestión de equipos de alto rendimiento","hours":24},
-{"name":"Programa Ejecutivo en la Gestión del Líder Pedagógico (obligatorio)","hours":96},
-{"name":"Programa Ejecutivo en Dirección y Gestión Educativa (obligatorio) (anterior)","hours":96},
-{"name":"Programa ejecutivo en Dirección, Liderazgo y Gestión Educativa. Con enfoque de educación personalizada","hours":96}
-]
-},
+name:"Diploma en Liderazgo y gestión de equipos en instituciones educativas",
+total_hours:184,
+courses:[
+["Curso de Especialización/Programa ejecutivo en Dirección y Gestión Educativa (obligatorio) (anterior)",64],
+["Curso de Especialización/Programa ejecutivo en metodologías ágiles e innovación",64],
+["Programa ejecutivo en Bienestar y Gestión del Talento",64],
+["Curso en Liderazgo para equipos de alto rendimiento (anterior)",24],
+["Curso en gestión de equipos de alto rendimiento",24],
+["Programa Ejecutivo en la Gestión del Líder Pedagógico (obligatorio)",96],
+["Programa Ejecutivo en Dirección y Gestión Educativa (obligatorio) (anterior)",96],
+["Programa ejecutivo en Dirección, Liderazgo y Gestión Educativa. Con enfoque de educación personalizada",96]
+]},
 {
-"name":"Diploma en Educación Inclusiva",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Prácticas Pedagógicas para la atención a la diversidad en primaria (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Trastorno del Espectro Autista (TEA)","hours":96},
-{"name":"Programa ejecutivo en TDAH","hours":96},
-{"name":"Programa ejecutivo en Diseño Universal para el aprendizaje en la educación inclusiva (obligatorio)","hours":96}
-]
-},
+name:"Diploma en Educación Inclusiva",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Prácticas Pedagógicas para la atención a la diversidad en primaria (obligatorio)",96],
+["Programa ejecutivo en Trastorno del Espectro Autista (TEA)",96],
+["Programa ejecutivo en TDAH",96],
+["Programa ejecutivo en Diseño Universal para el aprendizaje en la educación inclusiva (obligatorio)",96]
+]},
 {
-"name":"Diploma en Aprendizaje basado en competencias para Educación Primaria",
-"total_hours":224,
-"courses":[
-{"name":"Programa ejecutivo en Enfoque STEAM en el aula","hours":96},
-{"name":"Curso Especializado en la enseñanza de Matemática según el método de Singapur para Educación Primaria","hours":32},
-{"name":"Programa Ejecutivo en Currículo Nacional de Educación Básica (CNEB) y la evaluación de los aprendizajes","hours":96}
-]
-}
-]
-},
-
+name:"Diploma en Aprendizaje basado en competencias para Educación Primaria",
+total_hours:224,
+courses:[
+["Programa ejecutivo en Enfoque STEAM en el aula",96],
+["Curso Especializado en la enseñanza de Matemática según el método de Singapur para Educación Primaria",32],
+["Programa Ejecutivo en Currículo Nacional de Educación Básica (CNEB) y la evaluación de los aprendizajes",96]
+]}
+]},
 {
-"name":"SALUD",
-"diplomas":[
+name:"SALUD",
+icon:"⚕️",
+diplomas:[
 {
-"name":"Diploma en Salud Digital",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en Telesalud y Telemedicina","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Análisis de Datos en Salud","hours":64},
-{"name":"Curso de especialización en Sistemas de Información para la gestión en Salud","hours":64}
-]
-},
+name:"Diploma en Salud Digital",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en Telesalud y Telemedicina",64],
+["Curso de especialización/Programa ejecutivo en Análisis de Datos en Salud",64],
+["Curso de especialización en Sistemas de Información para la gestión en Salud",64]
+]},
 {
-"name":"Diploma en Negocios e Innovación en Salud",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa Ejecutivo en Negocios en Salud (anterior) (obligatorio)","hours":64},
-{"name":"Programa ejecutivo en Marketing en Salud (anterior) (obligatorio)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Metodologías ágiles e innovación (anterior) (obligatorio)","hours":64},
-{"name":"Programa ejecutivo en Negocios en Salud","hours":96},
-{"name":"Programa ejecutivo en Marketing en Salud","hours":96},
-{"name":"Programa ejecutivo en metodologías ágiles e innovación","hours":96}
-]
-},
+name:"Diploma en Negocios e Innovación en Salud",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa Ejecutivo en Negocios en Salud (anterior) (obligatorio)",64],
+["Programa ejecutivo en Marketing en Salud (anterior) (obligatorio)",64],
+["Curso de especialización/Programa ejecutivo en Metodologías ágiles e innovación (anterior) (obligatorio)",64],
+["Programa ejecutivo en Negocios en Salud",96],
+["Programa ejecutivo en Marketing en Salud",96],
+["Programa ejecutivo en metodologías ágiles e innovación",96]
+]},
 {
-"name":"Diploma en Atención Integral en Salud",
-"total_hours":192,
-"courses":[
-{"name":"Programa ejecutivo en atención primaria de salud (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en mejoramiento continuo de la calidad en salud (anterior)","hours":64},
-{"name":"Programa ejecutivo en atención primaria en salud (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en gestión de la calidad en salud","hours":64},
-{"name":"Programa ejecutivo en Gestión de Servicios de Salud (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Telesalud y Telemedicina","hours":64},
-{"name":"Programa ejecutivo en medicina preventiva, bienestar y estilos de vida saludable","hours":96}
-]
-},
+name:"Diploma en Atención Integral en Salud",
+total_hours:192,
+courses:[
+["Programa ejecutivo en atención primaria de salud (anterior)",64],
+["Curso de especialización/Programa ejecutivo en mejoramiento continuo de la calidad en salud (anterior)",64],
+["Programa ejecutivo en atención primaria en salud (obligatorio)",96],
+["Programa ejecutivo en gestión de la calidad en salud",64],
+["Programa ejecutivo en Gestión de Servicios de Salud (obligatorio)",96],
+["Programa ejecutivo en Telesalud y Telemedicina",64],
+["Programa ejecutivo en medicina preventiva, bienestar y estilos de vida saludable",96]
+]},
 {
-"name":"Diploma en Salud Universal",
-"total_hours":256,
-"courses":[
-{"name":"Programa ejecutivo en promoción de la salud: herramientas y abordajes","hours":64},
-{"name":"Programa ejecutivo en atención primaria en salud","hours":96},
-{"name":"Curso de especialización/Programa ejecutivo en mejoramiento continuo de la calidad en salud (anterior)","hours":64},
-{"name":"Programa ejecutivo en gestión de la calidad en salud","hours":64},
-{"name":"Programa ejecutivo en medicina familiar","hours":96},
-{"name":"Programa ejecutivo en medicina preventiva, bienestar y estilos de vida saludable","hours":96}
-]
-},
+name:"Diploma en Salud Universal",
+total_hours:256,
+courses:[
+["Programa ejecutivo en promoción de la salud: herramientas y abordajes",64],
+["Programa ejecutivo en atención primaria en salud",96],
+["Curso de especialización/Programa ejecutivo en mejoramiento continuo de la calidad en salud (anterior)",64],
+["Programa ejecutivo en gestión de la calidad en salud",64],
+["Programa ejecutivo en medicina familiar",96],
+["Programa ejecutivo en medicina preventiva, bienestar y estilos de vida saludable",96]
+]},
 {
-"name":"Diploma en Atención y Servicios de Salud para pacientes oncológicos",
-"total_hours":288,
-"courses":[
-{"name":"Curso de Especialización en Cuidados Paliativos en el Paciente con Cáncer y su Familia (anterior)","hours":96},
-{"name":"Programa ejecutivo en Gestión de la Atención a Pacientes Oncológicos","hours":96},
-{"name":"Programa ejecutivo en Gestión de Servicios de Salud","hours":96},
-{"name":"Programa de Cuidados Paliativos en el Paciente con Cáncer","hours":96}
-]
-},
+name:"Diploma en Atención y Servicios de Salud para pacientes oncológicos",
+total_hours:288,
+courses:[
+["Curso de Especialización en Cuidados Paliativos en el Paciente con Cáncer y su Familia (anterior)",96],
+["Programa ejecutivo en Gestión de la Atención a Pacientes Oncológicos",96],
+["Programa ejecutivo en Gestión de Servicios de Salud",96],
+["Programa de Cuidados Paliativos en el Paciente con Cáncer",96]
+]},
 {
-"name":"Diploma en Salud Pública",
-"total_hours":224,
-"courses":[
-{"name":"Programa ejecutivo en Sistema Nacional de Salud (obligatorio)","hours":96},
-{"name":"Curso en gestión pública en salud","hours":32},
-{"name":"Programa ejecutivo en Atención Primaria en Salud","hours":96},
-{"name":"Programa ejecutivo en Gestión de Servicios de Salud","hours":96},
-{"name":"Curso en estadísticas en salud","hours":32}
-]
-}
-]
-},
-
+name:"Diploma en Salud Pública",
+total_hours:224,
+courses:[
+["Programa ejecutivo en Sistema Nacional de Salud (obligatorio)",96],
+["Curso en gestión pública en salud",32],
+["Programa ejecutivo en Atención Primaria en Salud",96],
+["Programa ejecutivo en Gestión de Servicios de Salud",96],
+["Curso en estadísticas en salud",32]
+]}
+]},
 {
-"name":"INNOVACIÓN DIGITAL",
-"diplomas":[
+name:"INNOVACIÓN DIGITAL",
+icon:"💡",
+diplomas:[
 {
-"name":"Diploma en Diseño y aplicación de metodologías para la transformación digital",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización en Metodologías Ágiles e Innovación (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Service Design y UX","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital","hours":64},
-{"name":"Programa ejecutivo en Metodologías Ágiles e Innovación","hours":96}
-]
-},
+name:"Diploma en Diseño y aplicación de metodologías para la transformación digital",
+total_hours:192,
+courses:[
+["Curso de especialización en Metodologías Ágiles e Innovación (anterior)",64],
+["Curso de especialización/Programa ejecutivo en Service Design y UX",64],
+["Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital",64],
+["Programa ejecutivo en Metodologías Ágiles e Innovación",96]
+]},
 {
-"name":"Diploma en Diseño de Productos Digitales",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en Service Design y UX","hours":64},
-{"name":"Curso de especialización en Automatización y Digitalización (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital","hours":64},
-{"name":"Curso de especialización en Automatización de Procesos empresariales","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales (anterior)","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales","hours":96}
-]
-},
+name:"Diploma en Diseño de Productos Digitales",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en Service Design y UX",64],
+["Curso de especialización en Automatización y Digitalización (anterior)",64],
+["Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital",64],
+["Curso de especialización en Automatización de Procesos empresariales",64],
+["Programa ejecutivo en Automatización de Procesos empresariales (anterior)",64],
+["Programa ejecutivo en Automatización de Procesos empresariales",96]
+]},
 {
-"name":"Diploma en Business Analytics and Process Automation",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización en Análisis y visualización de datos","hours":64},
-{"name":"Curso de especialización en Automatización y Digitalización (anterior)","hours":64},
-{"name":"Curso de especialización en People Analytics para la gestión del talento","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales (anterior)","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales","hours":96},
-{"name":"Programa Ejecutivo en Análisis Financiero en Excel y Power BI","hours":96}
-]
-},
+name:"Diploma en Business Analytics and Process Automation",
+total_hours:192,
+courses:[
+["Curso de especialización en Análisis y visualización de datos",64],
+["Curso de especialización en Automatización y Digitalización (anterior)",64],
+["Curso de especialización en People Analytics para la gestión del talento",64],
+["Programa ejecutivo en Automatización de Procesos empresariales (anterior)",64],
+["Programa ejecutivo en Automatización de Procesos empresariales",96],
+["Programa Ejecutivo en Análisis Financiero en Excel y Power BI",96]
+]},
 {
-"name":"Diploma en Agile Transformation",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en Metodologías ágiles e innovación (anterior)","hours":64},
-{"name":"Curso de especialización en Automatización y Digitalización (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Automatización de Procesos empresariales (anterior)","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales","hours":96},
-{"name":"Programa ejecutivo en Metodologías ágiles e innovación","hours":96}
-]
-},
+name:"Diploma en Agile Transformation",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en Metodologías ágiles e innovación (anterior)",64],
+["Curso de especialización en Automatización y Digitalización (anterior)",64],
+["Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital",64],
+["Curso de especialización/Programa ejecutivo en Automatización de Procesos empresariales (anterior)",64],
+["Programa ejecutivo en Automatización de Procesos empresariales",96],
+["Programa ejecutivo en Metodologías ágiles e innovación",96]
+]},
 {
-"name":"Diploma en Transformación Digital para Organizaciones",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Automatización de Procesos empresariales (anterior)","hours":64},
-{"name":"Programa ejecutivo en Tecnologías emergentes","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales","hours":96},
-{"name":"Programa Ejecutivo en Automatización en Procesos Jurídicos","hours":96}
-]
-},
+name:"Diploma en Transformación Digital para Organizaciones",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital",64],
+["Curso de especialización/Programa ejecutivo en Automatización de Procesos empresariales (anterior)",64],
+["Programa ejecutivo en Tecnologías emergentes",64],
+["Programa ejecutivo en Automatización de Procesos empresariales",96],
+["Programa Ejecutivo en Automatización en Procesos Jurídicos",96]
+]},
 {
-"name":"Diploma en Transformación Digital para el Sector Público",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Automatización de Procesos empresariales (anterior)","hours":64},
-{"name":"Programa ejecutivo en Gobierno Digital y Transformación Digital (anterior)","hours":64},
-{"name":"Programa ejecutivo en Gobierno y Transformación Digital (anterior)","hours":64},
-{"name":"Programa ejecutivo en Gobierno y Transformación Digital","hours":96},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales","hours":96},
-{"name":"Curso Especializado en IA para Gestores del Sector Público","hours":32}
-]
-},
+name:"Diploma en Transformación Digital para el Sector Público",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital",64],
+["Curso de especialización/Programa ejecutivo en Automatización de Procesos empresariales (anterior)",64],
+["Programa ejecutivo en Gobierno Digital y Transformación Digital (anterior)",64],
+["Programa ejecutivo en Gobierno y Transformación Digital (anterior)",64],
+["Programa ejecutivo en Gobierno y Transformación Digital",96],
+["Programa ejecutivo en Automatización de Procesos empresariales",96],
+["Curso Especializado en IA para Gestores del Sector Público",32]
+]},
 {
-"name":"Programa Ejecutivo en Herramientas con Inteligencia Artificial",
-"total_hours":160,
-"courses":[
-{"name":"Curso en aplicaciones de inteligencia artificial","hours":32},
-{"name":"Curso en Generación y edición de documentos de texto y voz con IA","hours":16},
-{"name":"Curso en Generación y edición de imágenes con IA","hours":16},
-{"name":"Curso en Desarrollo de Aplicaciones No Code y Herramientas de Inteligencia Artificial para Negocios (Co - Brand WICHAY)","hours":64},
-{"name":"Programa Ejecutivo en Inteligencia Artificial para la Innovación y los Negocios","hours":96}
-]
-}
-]
-},
-
+name:"Programa Ejecutivo en Herramientas con Inteligencia Artificial",
+total_hours:160,
+courses:[
+["Curso en aplicaciones de inteligencia artificial",32],
+["Curso en Generación y edición de documentos de texto y voz con IA",16],
+["Curso en Generación y edición de imágenes con IA",16],
+["Curso en Desarrollo de Aplicaciones No Code y Herramientas de Inteligencia Artificial para Negocios (Co - Brand WICHAY)",64],
+["Programa Ejecutivo en Inteligencia Artificial para la Innovación y los Negocios",96]
+]}
+]},
 {
-"name":"PSICOLOGÍA",
-"diplomas":[
+name:"PSICOLOGÍA",
+icon:"🧠",
+diplomas:[
 {
-"name":"Diploma en técnicas y herramientas de intervención terapéutica en psicología clínica",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en intervención clínica en trastornos de ansiedad (anterior)","hours":64},
-{"name":"Programa ejecutivo en terapias cognitivo conductuales (anterior)","hours":64},
-{"name":"Programa ejecutivo en Técnicas de mindfulness (anterior)","hours":64},
-{"name":"Programa ejecutivo en Mindfulness, Gestión Emocional y Psicología Positiva","hours":96},
-{"name":"Programa ejecutivo en intervención clínica en trastornos de ansiedad","hours":96},
-{"name":"Programa ejecutivo en terapias cognitivo conductuales","hours":96}
-]
-},
+name:"Diploma en técnicas y herramientas de intervención terapéutica en psicología clínica",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en intervención clínica en trastornos de ansiedad (anterior)",64],
+["Programa ejecutivo en terapias cognitivo conductuales (anterior)",64],
+["Programa ejecutivo en Técnicas de mindfulness (anterior)",64],
+["Programa ejecutivo en Mindfulness, Gestión Emocional y Psicología Positiva",96],
+["Programa ejecutivo en intervención clínica en trastornos de ansiedad",96],
+["Programa ejecutivo en terapias cognitivo conductuales",96]
+]},
 {
-"name":"Diploma en psicología clínica",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización/Programa ejecutivo en intervención clínica en trastornos de ansiedad (anterior)","hours":64},
-{"name":"Programa ejecutivo en terapias cognitivo conductuales (anterior)","hours":64},
-{"name":"Programa ejecutivo en intervención clínica en depresión","hours":96},
-{"name":"Programa Ejecutivo en Clínica Infanto Juvenil desde Modelos Cognitivo - Conductual y Contextuales","hours":80},
-{"name":"Programa ejecutivo en intervención clínica en trastornos de ansiedad","hours":96},
-{"name":"Programa ejecutivo en terapias cognitivo conductuales","hours":96},
-{"name":"Certificación en Psicología Jurídica y Forense","hours":96}
-]
-}
-]
-},
-
+name:"Diploma en psicología clínica",
+total_hours:192,
+courses:[
+["Curso de especialización/Programa ejecutivo en intervención clínica en trastornos de ansiedad (anterior)",64],
+["Programa ejecutivo en terapias cognitivo conductuales (anterior)",64],
+["Programa ejecutivo en intervención clínica en depresión",96],
+["Programa Ejecutivo en Clínica Infanto Juvenil desde Modelos Cognitivo - Conductual y Contextuales",80],
+["Programa ejecutivo en intervención clínica en trastornos de ansiedad",96],
+["Programa ejecutivo en terapias cognitivo conductuales",96],
+["Certificación en Psicología Jurídica y Forense",96]
+]}
+]},
 {
-"name":"DERECHO",
-"diplomas":[
+name:"DERECHO",
+icon:"⚖️",
+diplomas:[
 {
-"name":"Diploma en procedimientos administrativos especiales",
-"total_hours":192,
-"courses":[
-{"name":"Programa ejecutivo en Derecho Administrativo disciplinario en el marco de la Ley del Servicio Civil (anterior)","hours":64},
-{"name":"Programa ejecutivo en Contrataciones del Estado (anterior)","hours":64},
-{"name":"Programa ejecutivo en Protección al Consumidor","hours":64},
-{"name":"Programa ejecutivo en Sistema Nacional de Abastecimiento","hours":96},
-{"name":"Programa ejecutivo en Contrataciones del Estado","hours":96},
-{"name":"Programa ejecutivo en Derecho Administrativo Disciplinario","hours":96}
-]
-},
+name:"Diploma en procedimientos administrativos especiales",
+total_hours:192,
+courses:[
+["Programa ejecutivo en Derecho Administrativo disciplinario en el marco de la Ley del Servicio Civil (anterior)",64],
+["Programa ejecutivo en Contrataciones del Estado (anterior)",64],
+["Programa ejecutivo en Protección al Consumidor",64],
+["Programa ejecutivo en Sistema Nacional de Abastecimiento",96],
+["Programa ejecutivo en Contrataciones del Estado",96],
+["Programa ejecutivo en Derecho Administrativo Disciplinario",96]
+]},
 {
-"name":"Diploma en potestad sancionadora del Estado",
-"total_hours":192,
-"courses":[
-{"name":"Programa ejecutivo en Derecho Administrativo disciplinario en el marco de la Ley del Servicio Civil (anterior)","hours":64},
-{"name":"Programa ejecutivo en Delitos contra la Administración Pública","hours":96},
-{"name":"Programa ejecutivo en Control Gubernamental","hours":96},
-{"name":"Programa ejecutivo en Derecho Administrativo Disciplinario","hours":96}
-]
-},
+name:"Diploma en potestad sancionadora del Estado",
+total_hours:192,
+courses:[
+["Programa ejecutivo en Derecho Administrativo disciplinario en el marco de la Ley del Servicio Civil (anterior)",64],
+["Programa ejecutivo en Delitos contra la Administración Pública",96],
+["Programa ejecutivo en Control Gubernamental",96],
+["Programa ejecutivo en Derecho Administrativo Disciplinario",96]
+]},
 {
-"name":"Diploma en Asesoramiento Jurídico en el Sector Público",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Derecho Administrativo (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Asesoría Jurídica en el Estado (obligatorio) (anterior)","hours":96},
-{"name":"Programa ejecutivo en RIA: Análisis de impacto regulatorio","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral en el Estado","hours":96},
-{"name":"Programa ejecutivo en gestión de oficinas de asesoría jurídica en el Estado","hours":96},
-{"name":"Curso en Negociación Colectiva en el Sector Público","hours":32},
-{"name":"Curso Especializado en Violencia contra la Mujer y los Integrantes del Grupo Familiar","hours":24}
-]
-},
+name:"Diploma en Asesoramiento Jurídico en el Sector Público",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Derecho Administrativo (obligatorio)",96],
+["Programa ejecutivo en Asesoría Jurídica en el Estado (obligatorio) (anterior)",96],
+["Programa ejecutivo en RIA: Análisis de impacto regulatorio",96],
+["Programa ejecutivo en Derecho Laboral en el Estado",96],
+["Programa ejecutivo en gestión de oficinas de asesoría jurídica en el Estado",96],
+["Curso en Negociación Colectiva en el Sector Público",32],
+["Curso Especializado en Violencia contra la Mujer y los Integrantes del Grupo Familiar",24]
+]},
 {
-"name":"Diploma en Derecho Corporativo",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Derecho Empresarial (obligatorio) (anterior)","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral (anterior) (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Modelo de prevención del delito para personas jurídicas","hours":96},
-{"name":"Programa ejecutivo en Derecho Registral (anterior)","hours":96},
-{"name":"Programa ejecutivo en Derecho Notarial y Registral","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral Privado (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Derecho Administrativo","hours":96},
-{"name":"Programa ejecutivo en Derecho Empresarial y Corporativo","hours":96},
-{"name":"Programa ejecutivo en Tributación","hours":96},
-{"name":"Programa ejecutivo en Derecho de la competencia","hours":96},
-{"name":"Programa ejecutivo en Fiscalización laboral del régimen privado","hours":96},
-{"name":"Programa Ejecutivo en Derecho de Marca","hours":96}
-]
-},
+name:"Diploma en Derecho Corporativo",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Derecho Empresarial (obligatorio) (anterior)",96],
+["Programa ejecutivo en Derecho Laboral (anterior) (obligatorio)",96],
+["Programa ejecutivo en Modelo de prevención del delito para personas jurídicas",96],
+["Programa ejecutivo en Derecho Registral (anterior)",96],
+["Programa ejecutivo en Derecho Notarial y Registral",96],
+["Programa ejecutivo en Derecho Laboral Privado (obligatorio)",96],
+["Programa ejecutivo en Derecho Administrativo",96],
+["Programa ejecutivo en Derecho Empresarial y Corporativo",96],
+["Programa ejecutivo en Tributación",96],
+["Programa ejecutivo en Derecho de la competencia",96],
+["Programa ejecutivo en Fiscalización laboral del régimen privado",96],
+["Programa Ejecutivo en Derecho de Marca",96]
+]},
 {
-"name":"Diploma en Herramientas Legales para procuradores públicos",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Defensa Jurídica del Estado","hours":96},
-{"name":"Programa ejecutivo en Derecho Procesal Constitucional","hours":96},
-{"name":"Programa ejecutivo en Delitos contra la Administración Pública","hours":96}
-]
-},
+name:"Diploma en Herramientas Legales para procuradores públicos",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Defensa Jurídica del Estado",96],
+["Programa ejecutivo en Derecho Procesal Constitucional",96],
+["Programa ejecutivo en Delitos contra la Administración Pública",96]
+]},
 {
-"name":"Diploma en Derecho Laboral y Administrativo",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Derecho Laboral (anterior) (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral Privado (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral en el Estado (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Derecho Administrativo (obligatorio)","hours":96}
-]
-},
+name:"Diploma en Derecho Laboral y Administrativo",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Derecho Laboral (anterior) (obligatorio)",96],
+["Programa ejecutivo en Derecho Laboral Privado (obligatorio)",96],
+["Programa ejecutivo en Derecho Laboral en el Estado (obligatorio)",96],
+["Programa ejecutivo en Derecho Administrativo (obligatorio)",96]
+]},
 {
-"name":"Diploma en Derecho Laboral Público y Privado",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Derecho Laboral (anterior) (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral Privado (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Derecho Laboral en el Estado (obligatorio)","hours":96},
-{"name":"Curso en Negociación Colectiva en el Sector Público","hours":32},
-{"name":"Programa ejecutivo en Sistema Administrativo de Gestión de Recursos Humanos","hours":80}
-]
-}
-]
-},
-
+name:"Diploma en Derecho Laboral Público y Privado",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Derecho Laboral (anterior) (obligatorio)",96],
+["Programa ejecutivo en Derecho Laboral Privado (obligatorio)",96],
+["Programa ejecutivo en Derecho Laboral en el Estado (obligatorio)",96],
+["Curso en Negociación Colectiva en el Sector Público",32],
+["Programa ejecutivo en Sistema Administrativo de Gestión de Recursos Humanos",80]
+]}
+]},
 {
-"name":"GESTIÓN PÚBLICA",
-"diplomas":[
+name:"GESTIÓN PÚBLICA",
+icon:"🏛️",
+diplomas:[
 {
-"name":"Diploma en Innovación de Políticas Públicas",
-"total_hours":192,
-"courses":[
-{"name":"Curso de especialización en Ciencias del comportamiento para las políticas públicas y sociales (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Metodologías ágiles e innovación (anterior)","hours":64},
-{"name":"Curso de especialización/Programa ejecutivo en Ciencias del Comportamiento para las Políticas Públicas","hours":64},
-{"name":"Programa Ejecutivo en Gobierno Digital y Transformación Digital (anterior)","hours":64},
-{"name":"Programa Ejecutivo en Gobierno y Transformación Digital","hours":64},
-{"name":"Programa ejecutivo en Metodologías ágiles e innovación","hours":96}
-]
-},
+name:"Diploma en Innovación de Políticas Públicas",
+total_hours:192,
+courses:[
+["Curso de especialización en Ciencias del comportamiento para las políticas públicas y sociales (anterior)",64],
+["Curso de especialización/Programa ejecutivo en Gestión de Proyectos de Transformación Digital",64],
+["Curso de especialización/Programa ejecutivo en Metodologías ágiles e innovación (anterior)",64],
+["Curso de especialización/Programa ejecutivo en Ciencias del Comportamiento para las Políticas Públicas",64],
+["Programa Ejecutivo en Gobierno Digital y Transformación Digital (anterior)",64],
+["Programa Ejecutivo en Gobierno y Transformación Digital",64],
+["Programa ejecutivo en Metodologías ágiles e innovación",96]
+]},
 {
-"name":"Diploma en Sistemas Administrativos de Administración Financiera del Estado",
-"total_hours":192,
-"courses":[
-{"name":"Programa ejecutivo en Invierte.pe (anterior)","hours":64},
-{"name":"Programa ejecutivo en Contrataciones del Estado (anterior)","hours":64},
-{"name":"Programa ejecutivo en Presupuesto Público (anterior)","hours":64},
-{"name":"Programa ejecutivo en Sistema Nacional de Abastecimiento (anterior)","hours":96},
-{"name":"Programa ejecutivo en Planeamiento y Presupuesto Público (anterior)","hours":96},
-{"name":"Programa ejecutivo en Contrataciones del Estado (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Presupuesto Público (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Invierte.pe","hours":96}
-]
-},
+name:"Diploma en Sistemas Administrativos de Administración Financiera del Estado",
+total_hours:192,
+courses:[
+["Programa ejecutivo en Invierte.pe (anterior)",64],
+["Programa ejecutivo en Contrataciones del Estado (anterior)",64],
+["Programa ejecutivo en Presupuesto Público (anterior)",64],
+["Programa ejecutivo en Sistema Nacional de Abastecimiento (anterior)",96],
+["Programa ejecutivo en Planeamiento y Presupuesto Público (anterior)",96],
+["Programa ejecutivo en Contrataciones del Estado (obligatorio)",96],
+["Programa ejecutivo en Presupuesto Público (obligatorio)",96],
+["Programa ejecutivo en Invierte.pe",96]
+]},
 {
-"name":"Diploma en Sistemas Administrativos del Estado",
-"total_hours":336,
-"courses":[
-{"name":"Programa ejecutivo en Invierte.pe (obligatorio)","hours":64},
-{"name":"Programa ejecutivo en Contrataciones del Estado (anterior)","hours":64},
-{"name":"Programa ejecutivo en Presupuesto Público (anterior)","hours":64},
-{"name":"Programa ejecutivo en Sistema Nacional de Abastecimiento (obligatorio)","hours":96},
-{"name":"Programa ejecutivo en Planeamiento y Presupuesto Público (obligatorio) (anterior)","hours":96},
-{"name":"Programa ejecutivo en Control Gubernamental","hours":96},
-{"name":"Programa ejecutivo en Sistema Administrativo de Gestión de Recursos Humanos","hours":80},
-{"name":"Programa ejecutivo en Modernización del Estado","hours":96},
-{"name":"Programa Ejecutivo en Defensa Jurídica del Estado","hours":96},
-{"name":"Programa ejecutivo en Presupuesto Público","hours":96},
-{"name":"Programa ejecutivo en Contrataciones del Estado","hours":96},
-{"name":"Programa ejecutivo en gestión patrimonial","hours":96}
-]
-},
+name:"Diploma en Sistemas Administrativos del Estado",
+total_hours:336,
+courses:[
+["Programa ejecutivo en Invierte.pe (obligatorio)",64],
+["Programa ejecutivo en Contrataciones del Estado (anterior)",64],
+["Programa ejecutivo en Presupuesto Público (anterior)",64],
+["Programa ejecutivo en Sistema Nacional de Abastecimiento (obligatorio)",96],
+["Programa ejecutivo en Planeamiento y Presupuesto Público (obligatorio) (anterior)",96],
+["Programa ejecutivo en Control Gubernamental",96],
+["Programa ejecutivo en Sistema Administrativo de Gestión de Recursos Humanos",80],
+["Programa ejecutivo en Modernización del Estado",96],
+["Programa Ejecutivo en Defensa Jurídica del Estado",96],
+["Programa ejecutivo en Presupuesto Público",96],
+["Programa ejecutivo en Contrataciones del Estado",96],
+["Programa ejecutivo en gestión patrimonial",96]
+]},
 {
-"name":"Diploma en Gestión Estratégica en el Estado",
-"total_hours":192,
-"courses":[
-{"name":"Programa ejecutivo en Modernización del Estado","hours":96},
-{"name":"Programa ejecutivo en Planeamiento y Presupuesto Público","hours":96},
-{"name":"Programa ejecutivo en Mejora de la Implementación de Políticas Públicas","hours":96}
-]
-},
+name:"Diploma en Gestión Estratégica en el Estado",
+total_hours:192,
+courses:[
+["Programa ejecutivo en Modernización del Estado",96],
+["Programa ejecutivo en Planeamiento y Presupuesto Público",96],
+["Programa ejecutivo en Mejora de la Implementación de Políticas Públicas",96]
+]},
 {
-"name":"Diploma en Mecanismos para la mejora de la Inversión Pública",
-"total_hours":256,
-"courses":[
-{"name":"Programa ejecutivo en Invierte.pe (anterior)","hours":64},
-{"name":"Programa ejecutivo en Asociaciones Público Privadas-APP (anterior)","hours":96},
-{"name":"Programa ejecutivo en Implementación de PMO en entidades públicas","hours":96},
-{"name":"Curso en Vigilancia Ciudadana de la Inversión Pública","hours":32},
-{"name":"Programa ejecutivo en Invierte.pe","hours":96},
-{"name":"Programa ejecutivo en Asociaciones Público Privadas-APP y Proyectos en Activos-PA","hours":96},
-{"name":"Programa Ejecutivo en Obras por Impuestos (OxI)","hours":64},
-{"name":"Programa Ejecutivo en Gerencia de Proyectos PMBOK VII utilizando IA para Ingeniería Civil","hours":96},
-{"name":"Programa Ejecutivo en Costos y Presupuestos Mineros","hours":96}
-]
-},
+name:"Diploma en Mecanismos para la mejora de la Inversión Pública",
+total_hours:256,
+courses:[
+["Programa ejecutivo en Invierte.pe (anterior)",64],
+["Programa ejecutivo en Asociaciones Público Privadas-APP (anterior)",96],
+["Programa ejecutivo en Implementación de PMO en entidades públicas",96],
+["Curso en Vigilancia Ciudadana de la Inversión Pública",32],
+["Programa ejecutivo en Invierte.pe",96],
+["Programa ejecutivo en Asociaciones Público Privadas-APP y Proyectos en Activos-PA",96],
+["Programa Ejecutivo en Obras por Impuestos (OxI)",64],
+["Programa Ejecutivo en Gerencia de Proyectos PMBOK VII utilizando IA para Ingeniería Civil",96],
+["Programa Ejecutivo en Costos y Presupuestos Mineros",96]
+]},
 {
-"name":"Diploma en Integridad Pública y Lucha contra la Corrupción",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Integridad y Ley del Código de Ética de la Función Pública","hours":96},
-{"name":"Programa ejecutivo en Control Gubernamental","hours":96},
-{"name":"Programa ejecutivo en Delitos contra la Administración Pública","hours":96},
-{"name":"Programa ejecutivo en Modelo de Prevención del Delito en Personas Jurídicas","hours":96},
-{"name":"Programa ejecutivo en Defensa Jurídica del Estado","hours":96}
-]
-},
+name:"Diploma en Integridad Pública y Lucha contra la Corrupción",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Integridad y Ley del Código de Ética de la Función Pública",96],
+["Programa ejecutivo en Control Gubernamental",96],
+["Programa ejecutivo en Delitos contra la Administración Pública",96],
+["Programa ejecutivo en Modelo de Prevención del Delito en Personas Jurídicas",96],
+["Programa ejecutivo en Defensa Jurídica del Estado",96]
+]},
 {
-"name":"Diploma en Integridad Empresarial",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Modelo de Prevención del Delito en Personas Jurídicas","hours":96},
-{"name":"Certificado de Formación de Auditor Interno ISO 37001 e ISO 37301","hours":96},
-{"name":"Programa ejecutivo en Delitos contra la Administración Pública","hours":96}
-]
-},
+name:"Diploma en Integridad Empresarial",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Modelo de Prevención del Delito en Personas Jurídicas",96],
+["Certificado de Formación de Auditor Interno ISO 37001 e ISO 37301",96],
+["Programa ejecutivo en Delitos contra la Administración Pública",96]
+]},
 {
-"name":"Diploma en Gerencia de Administración Estatal",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Administración de Entidades Públicas","hours":96},
-{"name":"Programa ejecutivo en Control Gubernamental","hours":96},
-{"name":"Programa ejecutivo en Gestión Patrimonial","hours":96}
-]
-},
+name:"Diploma en Gerencia de Administración Estatal",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Administración de Entidades Públicas",96],
+["Programa ejecutivo en Control Gubernamental",96],
+["Programa ejecutivo en Gestión Patrimonial",96]
+]},
 {
-"name":"Diploma en Gestión de Recursos Públicos",
-"total_hours":256,
-"courses":[
-{"name":"Programa ejecutivo en Planeamiento y Presupuesto Público","hours":96},
-{"name":"Programa ejecutivo en Control Gubernamental","hours":96},
-{"name":"Programa ejecutivo en Presupuesto Público (anterior)","hours":64},
-{"name":"Programa ejecutivo en Presupuesto por Resultados","hours":96},
-{"name":"Programa ejecutivo en Presupuesto Público","hours":96},
-{"name":"Programa ejecutivo en gestión de proyectos de cooperación internacional","hours":96}
-]
-},
+name:"Diploma en Gestión de Recursos Públicos",
+total_hours:256,
+courses:[
+["Programa ejecutivo en Planeamiento y Presupuesto Público",96],
+["Programa ejecutivo en Control Gubernamental",96],
+["Programa ejecutivo en Presupuesto Público (anterior)",64],
+["Programa ejecutivo en Presupuesto por Resultados",96],
+["Programa ejecutivo en Presupuesto Público",96],
+["Programa ejecutivo en gestión de proyectos de cooperación internacional",96]
+]},
 {
-"name":"Diploma en Protección de Datos Personales, Integridad Pública y Transparencia",
-"total_hours":288,
-"courses":[
-{"name":"Certificado de especialización en protección de datos personales. Para la formación de Oficial de Datos Personales en Entidades Pública","hours":96},
-{"name":"Programa ejecutivo en Integridad y Ley del Código de Ética de la Función Pública","hours":96},
-{"name":"Programa ejecutivo en Transparencia y Acceso a la Información","hours":96}
-]
-}
-]
-},
-
+name:"Diploma en Protección de Datos Personales, Integridad Pública y Transparencia",
+total_hours:288,
+courses:[
+["Certificado de especialización en protección de datos personales. Para la formación de Oficial de Datos Personales en Entidades Pública",96],
+["Programa ejecutivo en Integridad y Ley del Código de Ética de la Función Pública",96],
+["Programa ejecutivo en Transparencia y Acceso a la Información",96]
+]}
+]},
 {
-"name":"GÉNERO",
-"diplomas":[
+name:"GÉNERO",
+icon:"🌷",
+diplomas:[
 {
-"name":"Diploma en Liderazgo holístico y estratégico de mujeres",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Liderazgo y Empoderamiento de Mujeres","hours":96},
-{"name":"Programa ejecutivo en Liderazgo de la Mujer en la Vida Universitaria y la Investigación","hours":96},
-{"name":"Programa ejecutivo en Liderazgo de Mujeres para el Sector Público","hours":96},
-{"name":"Programa ejecutivo en Habilidades Blandas para el Futuro del Trabajo","hours":96}
-]
-}
-]
-},
-
+name:"Diploma en Liderazgo holístico y estratégico de mujeres",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Liderazgo y Empoderamiento de Mujeres",96],
+["Programa ejecutivo en Liderazgo de la Mujer en la Vida Universitaria y la Investigación",96],
+["Programa ejecutivo en Liderazgo de Mujeres para el Sector Público",96],
+["Programa ejecutivo en Habilidades Blandas para el Futuro del Trabajo",96]
+]}
+]},
 {
-"name":"GESTIÓN",
-"diplomas":[
+name:"GESTIÓN",
+icon:"📊",
+diplomas:[
 {
-"name":"Diploma en Integridad Empresarial",
-"total_hours":288,
-"courses":[
-{"name":"Programa ejecutivo en Modelo de Prevención del Delito en Personas Jurídicas","hours":96},
-{"name":"Certificado de Formación de Auditor Interno ISO 37001 e ISO 37301","hours":96},
-{"name":"Programa ejecutivo en Delitos contra la Administración Pública","hours":96}
-]
-},
+name:"Diploma en Integridad Empresarial",
+total_hours:288,
+courses:[
+["Programa ejecutivo en Modelo de Prevención del Delito en Personas Jurídicas",96],
+["Certificado de Formación de Auditor Interno ISO 37001 e ISO 37301",96],
+["Programa ejecutivo en Delitos contra la Administración Pública",96]
+]},
 {
-"name":"Diploma en IA y automatización para los negocios",
-"total_hours":256,
-"courses":[
-{"name":"Programa ejecutivo en Inteligencia Artificial para la Innovación y los Negocios","hours":96},
-{"name":"Curso en Desarrollo de Aplicaciones No Code y Herramientas de Inteligencia Artificial para Negocios (Co - Brand WICHAY)","hours":64},
-{"name":"Programa ejecutivo en Automatización de Procesos empresariales","hours":96}
-]
-}
-]
-}
+name:"Diploma en IA y automatización para los negocios",
+total_hours:256,
+courses:[
+["Programa ejecutivo en Inteligencia Artificial para la Innovación y los Negocios",96],
+["Curso en Desarrollo de Aplicaciones No Code y Herramientas de Inteligencia Artificial para Negocios (Co - Brand WICHAY)",64],
+["Programa ejecutivo en Automatización de Procesos empresariales",96]
+]}
+]}
 ];
 
 /* =====================================================
-   ALMACENAMIENTO
+   CONFIGURACIÓN Y ALMACENAMIENTO
    ===================================================== */
 
-const STORAGE_KEY="portal_rutas_aprendizaje_v2";
+const KEY="CONTINUA_RUTAS_VISUAL_V1";
 
-function cloneInitialData(){
-  return JSON.parse(JSON.stringify(INITIAL_DATA));
+const icons={
+"GESTIÓN PÚBLICA":"🏛️",
+"EDUCACIÓN":"🎓",
+"SALUD":"⚕️",
+"INNOVACIÓN DIGITAL":"💡",
+"DERECHO":"⚖️",
+"PSICOLOGÍA":"🧠",
+"GÉNERO":"🌷",
+"GESTIÓN":"📊"
+};
+
+function clone(v){
+  return JSON.parse(JSON.stringify(v));
 }
 
-function isValidData(value){
-  return Array.isArray(value) &&
-    value.length>0 &&
-    value.every(a=>
-      typeof a.name==="string" &&
-      Array.isArray(a.diplomas) &&
-      a.diplomas.every(d=>
-        typeof d.name==="string" &&
-        Array.isArray(d.courses)
-      )
-    );
+function normalizeData(arr){
+  return arr.map(a=>({
+    name:a.name,
+    icon:a.icon||icons[a.name]||"✦",
+    diplomas:(a.diplomas||[]).map(d=>({
+      name:d.name,
+      total_hours:d.total_hours??null,
+      courses:(d.courses||[]).map(c=>Array.isArray(c)?
+        {name:c[0],hours:c[1]}:
+        {name:c.name,hours:c.hours??null})
+    }))
+  }));
 }
 
-function loadData(){
+function validData(d){
+  return Array.isArray(d)&&d.every(a=>
+    typeof a.name==="string"&&Array.isArray(a.diplomas)&&
+    a.diplomas.every(x=>typeof x.name==="string"&&Array.isArray(x.courses))
+  );
+}
+
+function load(){
   try{
-    const saved=localStorage.getItem(STORAGE_KEY);
-
+    const saved=localStorage.getItem(KEY);
     if(saved){
       const parsed=JSON.parse(saved);
-      if(isValidData(parsed))return parsed;
+      if(validData(parsed))return normalizeData(parsed);
     }
-  }catch(e){
-    console.warn("No se pudo recuperar la información guardada.",e);
-  }
+  }catch(e){}
 
-  return cloneInitialData();
+  return normalizeData(clone(INITIAL_DATA));
 }
 
-let data=loadData();
-let openedArea=null;
-let programmerAuthenticated=false;
+let data=load();
+let selectedArea=null;
+let admin=false;
 
 const $=id=>document.getElementById(id);
 
-function save(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-    renderAll();
-  }catch(e){
-    alert("No se pudieron guardar los cambios en este navegador.");
-  }
-}
-
-function esc(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
-  }[char]));
+  }[c]));
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+  renderAll();
 }
 
 /* =====================================================
-   PORTAL COMERCIAL
+   ESTADÍSTICAS
    ===================================================== */
 
-function renderCommercial(){
+function renderStats(){
+  $("statAreas").textContent=data.length;
 
-  const q=$("search").value.trim().toLocaleLowerCase("es");
-  const root=$("areaList");
+  $("statDiplomas").textContent=data.reduce(
+    (n,a)=>n+a.diplomas.length,0
+  );
 
-  root.innerHTML="";
+  $("statCourses").textContent=data.reduce(
+    (n,a)=>n+a.diplomas.reduce(
+      (m,d)=>m+d.courses.length,0
+    ),0
+  );
+}
 
-  let shown=0;
+/* =====================================================
+   ÁREAS
+   ===================================================== */
 
-  data.forEach((area,ai)=>{
+function renderAreas(){
+  const q=$("search").value.toLocaleLowerCase("es").trim();
+  const grid=$("areaGrid");
 
-    const areaMatches=area.name.toLocaleLowerCase("es").includes(q);
+  grid.innerHTML="";
 
-    const matchingDiplomas=area.diplomas.filter(d=>
-      !q ||
-      areaMatches ||
-      d.name.toLocaleLowerCase("es").includes(q) ||
-      d.courses.some(c=>
-        c.name.toLocaleLowerCase("es").includes(q)
-      )
+  let found=0;
+
+  data.forEach((a,i)=>{
+
+    const matches=
+      a.name.toLocaleLowerCase("es").includes(q)||
+      a.diplomas.some(d=>
+        d.name.toLocaleLowerCase("es").includes(q)||
+        d.courses.some(c=>
+          c.name.toLocaleLowerCase("es").includes(q)
+        )
+      );
+
+    if(!matches)return;
+
+    found++;
+
+    const card=document.createElement("div");
+
+    card.className="area-card"+(
+      selectedArea===i?" selected":""
     );
 
-    if(q && !areaMatches && matchingDiplomas.length===0)return;
-
-    shown++;
-
-    const isOpen=q?true:openedArea===ai;
-
-    const article=document.createElement("article");
-    article.className="area"+(isOpen?" open":"");
-
-    article.innerHTML=`
-      <div class="area-head" role="button" tabindex="0"
-           aria-expanded="${isOpen}">
-        <div class="area-icon">${String(ai+1).padStart(2,"0")}</div>
-
-        <div class="area-title">
-          <strong>${esc(area.name)}</strong>
-          <small>
-            ${area.diplomas.length}
-            ${area.diplomas.length===1?"diploma disponible":"diplomas disponibles"}
-          </small>
-        </div>
-
-        <div class="chevron">⌄</div>
-      </div>
-
-      <div class="area-content">
-
-        ${matchingDiplomas.length?matchingDiplomas.map(d=>`
-
-          <div class="diploma">
-
-            <div class="diploma-head">
-              <h4>${esc(d.name)}</h4>
-
-              <span class="total">
-                ${d.total_hours!=null?esc(d.total_hours)+" HL":"Total no indicado"}
-              </span>
-            </div>
-
-            <div class="courses">
-
-              ${d.courses.map(c=>`
-                <div class="course">
-                  <span class="course-name">${esc(c.name)}</span>
-
-                  <span class="hours">
-                    ${c.hours!=null?esc(c.hours)+" HL":"HL no indicadas"}
-                  </span>
-                </div>
-              `).join("")}
-
-              ${d.courses.length===0?
-                '<div class="empty">Aún no hay cursos registrados.</div>':
-                ""
-              }
-
-            </div>
-          </div>
-
-        `).join(""):'<div class="empty">No hay diplomas registrados.</div>'}
-
-      </div>
+    card.innerHTML=`
+      <div class="area-icon">${esc(a.icon)}</div>
+      <span class="area-arrow">↗</span>
+      <h4>${esc(a.name)}</h4>
+      <small>${a.diplomas.length} diplomas disponibles</small>
     `;
 
-    const head=article.querySelector(".area-head");
+    card.onclick=()=>{
+      selectedArea=selectedArea===i?null:i;
+      $("search").value="";
+      renderAll();
 
-    head.addEventListener("click",()=>{
-      if(q){
-        $("search").value="";
+      if(selectedArea!==null){
+        $("detailSection").scrollIntoView({
+          behavior:"smooth",
+          block:"start"
+        });
       }
-      openedArea=openedArea===ai?null:ai;
-      renderCommercial();
-    });
+    };
 
-    head.addEventListener("keydown",e=>{
-      if(e.key==="Enter"||e.key===" "){
-        e.preventDefault();
-        head.click();
-      }
-    });
+    grid.appendChild(card);
 
-    root.appendChild(article);
   });
 
-  if(shown===0){
-    root.innerHTML=`
-      <div class="empty">
-        No se encontraron áreas, diplomas o cursos relacionados con tu búsqueda.
+  if(!found){
+    grid.innerHTML=`
+      <div class="empty" style="grid-column:1/-1">
+        No encontramos resultados para tu búsqueda.
       </div>
     `;
   }
 }
 
 /* =====================================================
-   PANEL DE PROGRAMACIÓN
+   DIPLOMAS Y RUTAS ANIMADAS
+   ===================================================== */
+
+function renderDiplomas(){
+
+  const section=$("detailSection");
+  const list=$("diplomaList");
+
+  if(selectedArea===null||!data[selectedArea]){
+    section.classList.remove("visible");
+    list.innerHTML="";
+    return;
+  }
+
+  section.classList.add("visible");
+
+  const area=data[selectedArea];
+
+  $("selectedAreaTitle").textContent=area.name;
+
+  list.innerHTML=area.diplomas.map((d,di)=>`
+
+    <article class="diploma-card" id="diploma-${di}">
+
+      <div class="diploma-head" onclick="toggleDiploma(${di})">
+
+        <div class="diploma-heading">
+
+          <div class="diploma-symbol">🏅</div>
+
+          <div>
+            <h4>${esc(d.name)}</h4>
+            <p>${d.courses.length} cursos conforman esta ruta</p>
+          </div>
+
+        </div>
+
+        <div class="diploma-meta">
+
+          <span class="total-hours">
+            ${d.total_hours!==null?
+              esc(d.total_hours)+" HL":
+              "Horas por confirmar"}
+          </span>
+
+          <span class="expand">⌄</span>
+
+        </div>
+
+      </div>
+
+      <div class="diploma-body">
+
+        <div class="route">
+
+          <div class="route-line"></div>
+
+          ${d.courses.map((c,ci)=>`
+
+            <div class="route-step">
+
+              <div class="step-number">${ci+1}</div>
+
+              <div class="step-content">
+
+                <div>
+                  <strong>${esc(c.name)}</strong>
+                  <small>
+                    CURSO ${String(ci+1).padStart(2,"0")}
+                    · RUTA DE APRENDIZAJE
+                  </small>
+                </div>
+
+                <span class="step-hours">
+                  ${c.hours!==null?
+                    esc(c.hours)+" HL":
+                    "HL pendiente"}
+                </span>
+
+              </div>
+
+            </div>
+
+          `).join("")}
+
+          <div class="route-final">
+
+            <div class="final-icon">🏆</div>
+
+            <div class="final-card">
+
+              <span>DESTINO FINAL DE LA RUTA</span>
+
+              <h4>${esc(d.name)}</h4>
+
+              <p>
+                Diploma correspondiente a la ruta de aprendizaje.
+              </p>
+
+              <div class="final-stamp">
+                ✦ DIPLOMA DISPONIBLE
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  `).join("")||`
+    <div class="empty">
+      Todavía no hay diplomas registrados en esta área.
+    </div>
+  `;
+}
+
+window.toggleDiploma=di=>{
+  const card=$("diploma-"+di);
+  if(card)card.classList.toggle("open");
+};
+
+$("closeArea").onclick=()=>{
+  selectedArea=null;
+  renderAll();
+};
+
+/* =====================================================
+   MODO PROGRAMADOR
+   ===================================================== */
+
+const USER="CONTINUA";
+const PASSWORD="Lazaro0697";
+
+$("adminButton").onclick=()=>{
+
+  if(!admin){
+
+    const u=prompt("Usuario del programador:");
+
+    if(u===null)return;
+
+    if(u!==USER){
+      alert("Usuario incorrecto.");
+      return;
+    }
+
+    const p=prompt("Contraseña del programador:");
+
+    if(p===null)return;
+
+    if(p!==PASSWORD){
+      alert("Contraseña incorrecta.");
+      return;
+    }
+
+    admin=true;
+
+    $("commercial").classList.add("hidden");
+    $("hero").classList.add("hidden");
+    $("adminPanel").classList.add("active");
+
+    $("adminButton").textContent="← Modo comercial";
+
+    renderAdmin();
+
+  }else{
+    closeAdmin();
+  }
+
+};
+
+function closeAdmin(){
+
+  admin=false;
+
+  $("commercial").classList.remove("hidden");
+  $("hero").classList.remove("hidden");
+  $("adminPanel").classList.remove("active");
+
+  $("adminButton").textContent="⚙ Modo programador";
+
+  renderAll();
+}
+
+$("backCommercial").onclick=closeAdmin;
+
+/* =====================================================
+   ADMINISTRACIÓN DE ÁREAS
+   ===================================================== */
+
+$("createArea").onclick=()=>{
+
+  const name=$("areaName").value.trim().toUpperCase();
+
+  if(!name)return alert("Escribe el nombre del área.");
+
+  if(data.some(a=>
+    a.name.toLowerCase()===name.toLowerCase()
+  )){
+    return alert("Esta área ya existe.");
+  }
+
+  data.push({
+    name,
+    icon:icons[name]||"✦",
+    diplomas:[]
+  });
+
+  $("areaName").value="";
+
+  save();
+
+  alert("Área creada correctamente.");
+};
+
+window.renameArea=i=>{
+
+  const n=prompt(
+    "Nuevo nombre del área:",
+    data[i].name
+  );
+
+  if(n===null||!n.trim())return;
+
+  data[i].name=n.trim().toUpperCase();
+  data[i].icon=icons[data[i].name]||data[i].icon;
+
+  save();
+};
+
+window.deleteArea=i=>{
+
+  if(!confirm("¿Eliminar esta área y todo su contenido?"))return;
+
+  data.splice(i,1);
+  selectedArea=null;
+
+  save();
+};
+
+/* =====================================================
+   DIPLOMAS
    ===================================================== */
 
 function renderSelectors(){
 
-  const sel=$("targetArea");
-
-  sel.innerHTML=data.map((a,i)=>
+  $("diplomaArea").innerHTML=data.map((a,i)=>
     `<option value="${i}">${esc(a.name)}</option>`
   ).join("");
+
 }
 
+$("createDiploma").onclick=()=>{
+
+  const ai=Number($("diplomaArea").value);
+
+  const name=$("diplomaName").value.trim();
+  const total=$("diplomaTotal").value;
+  const course=$("courseName").value.trim();
+  const hours=$("courseHours").value;
+
+  if(!data[ai])return alert("Selecciona un área.");
+  if(!name)return alert("Ingresa el nombre del diploma.");
+  if(total==="")return alert("Ingresa las horas del diploma.");
+  if(!course)return alert("Ingresa el nombre del curso.");
+  if(hours==="")return alert("Ingresa las horas del curso.");
+
+  data[ai].diplomas.push({
+    name,
+    total_hours:Number(total),
+    courses:[{
+      name:course,
+      hours:Number(hours)
+    }]
+  });
+
+  [
+    "diplomaName",
+    "diplomaTotal",
+    "courseName",
+    "courseHours"
+  ].forEach(id=>$(id).value="");
+
+  save();
+
+  alert("Diploma y curso registrados.");
+};
+
+window.addDiploma=ai=>{
+
+  const name=prompt("Nombre del diploma:");
+
+  if(name===null||!name.trim())return;
+
+  const total=prompt("Total de horas lectivas:");
+
+  if(total===null)return;
+
+  data[ai].diplomas.push({
+    name:name.trim(),
+    total_hours:total===""?null:Number(total),
+    courses:[]
+  });
+
+  save();
+};
+
+window.editDiploma=(ai,di)=>{
+
+  const d=data[ai].diplomas[di];
+
+  const n=prompt("Nombre del diploma:",d.name);
+
+  if(n===null)return;
+
+  const h=prompt(
+    "Total de horas lectivas:",
+    d.total_hours??""
+  );
+
+  if(h===null)return;
+
+  d.name=n.trim();
+  d.total_hours=h===""?null:Number(h);
+
+  save();
+};
+
+window.deleteDiploma=(ai,di)=>{
+
+  if(!confirm("¿Eliminar este diploma y sus cursos?"))return;
+
+  data[ai].diplomas.splice(di,1);
+
+  save();
+};
+
+/* =====================================================
+   CURSOS
+   ===================================================== */
+
+window.addCourse=(ai,di)=>{
+
+  const n=prompt("Nombre del curso:");
+
+  if(n===null||!n.trim())return;
+
+  const h=prompt("Horas lectivas (HL):");
+
+  if(h===null)return;
+
+  data[ai].diplomas[di].courses.push({
+    name:n.trim(),
+    hours:h===""?null:Number(h)
+  });
+
+  save();
+};
+
+window.editCourse=(ai,di,ci)=>{
+
+  const c=data[ai].diplomas[di].courses[ci];
+
+  const n=prompt("Nombre del curso:",c.name);
+
+  if(n===null)return;
+
+  const h=prompt(
+    "Horas lectivas:",
+    c.hours??""
+  );
+
+  if(h===null)return;
+
+  c.name=n.trim();
+  c.hours=h===""?null:Number(h);
+
+  save();
+};
+
+window.deleteCourse=(ai,di,ci)=>{
+
+  if(!confirm("¿Quitar este curso de la ruta?"))return;
+
+  data[ai].diplomas[di].courses.splice(ci,1);
+
+  save();
+};
+
+/* =====================================================
+   ÁRBOL DE ADMINISTRACIÓN
+   ===================================================== */
+
 function renderAdmin(){
+
+  renderSelectors();
 
   $("adminTree").innerHTML=data.map((a,ai)=>`
 
@@ -1423,7 +2172,9 @@ function renderAdmin(){
 
       <div class="admin-area-head">
 
-        <strong>${esc(a.name)}</strong>
+        <strong>
+          ${esc(a.icon)} ${esc(a.name)}
+        </strong>
 
         <div class="admin-actions">
 
@@ -1434,7 +2185,12 @@ function renderAdmin(){
 
           <button class="btn danger"
             onclick="deleteArea(${ai})">
-            Eliminar área
+            Eliminar
+          </button>
+
+          <button class="btn primary"
+            onclick="addDiploma(${ai})">
+            ＋ Diploma
           </button>
 
         </div>
@@ -1448,22 +2204,24 @@ function renderAdmin(){
           <div class="admin-diploma-head">
 
             <strong>
-              ${esc(d.name)}
-              <span class="muted">
-                · ${d.total_hours??"—"} HL
-              </span>
+              ${esc(d.name)} · ${d.total_hours??"—"} HL
             </strong>
 
             <div class="admin-actions">
 
               <button class="btn secondary"
                 onclick="editDiploma(${ai},${di})">
-                Editar diploma
+                Editar
               </button>
 
               <button class="btn danger"
                 onclick="deleteDiploma(${ai},${di})">
                 Eliminar
+              </button>
+
+              <button class="btn success"
+                onclick="addCourse(${ai},${di})">
+                ＋ Curso
               </button>
 
             </div>
@@ -1472,14 +2230,13 @@ function renderAdmin(){
 
           ${d.courses.map((c,ci)=>`
 
-            <div class="admin-course-row">
+            <div class="admin-course">
 
               <span>
-                ${esc(c.name)}
-                <b> · ${c.hours??"—"} HL</b>
+                ${esc(c.name)} · ${c.hours??"—"} HL
               </span>
 
-              <span class="admin-actions">
+              <div class="admin-actions">
 
                 <button class="btn secondary"
                   onclick="editCourse(${ai},${di},${ci})">
@@ -1491,331 +2248,77 @@ function renderAdmin(){
                   Quitar
                 </button>
 
-              </span>
+              </div>
 
             </div>
 
           `).join("")}
 
-          <button class="btn success"
-            style="margin-top:12px"
-            onclick="addCourse(${ai},${di})">
-            ＋ Agregar curso
-          </button>
-
         </div>
 
       `).join("")}
 
-      <div style="padding:0 14px 14px">
-
-        <button class="btn primary"
-          onclick="addDiplomaToArea(${ai})">
-          ＋ Agregar diploma
-        </button>
-
-      </div>
-
     </div>
 
-  `).join("");
+  `).join("")||`
+    <div class="empty">
+      No hay áreas registradas.
+    </div>
+  `;
+
 }
 
-function renderAll(){
-  renderCommercial();
-  renderSelectors();
-  renderAdmin();
-}
-
 /* =====================================================
-   AUTENTICACIÓN DEL PROGRAMADOR
-   ===================================================== */
-
-const PROGRAMMER_USER="CONTINUA";
-const PROGRAMMER_PASSWORD="Lazaro0697";
-
-function switchMode(admin){
-
-  $("commercial").classList.toggle("hidden",admin);
-  $("admin").classList.toggle("active",admin);
-
-  $("modeBtn").textContent=admin?
-    "← Modo comercial":
-    "⚙ Modo programador";
-
-  if(!admin){
-    programmerAuthenticated=false;
-  }
-}
-
-$("modeBtn").addEventListener("click",()=>{
-
-  if(!$("admin").classList.contains("active")){
-
-    const username=prompt("USUARIO DEL PROGRAMADOR");
-
-    if(username===null)return;
-
-    if(username!==PROGRAMMER_USER){
-      alert("Usuario incorrecto.");
-      return;
-    }
-
-    const password=prompt("CONTRASEÑA DEL PROGRAMADOR");
-
-    if(password===null)return;
-
-    if(password!==PROGRAMMER_PASSWORD){
-      alert("Contraseña incorrecta.");
-      return;
-    }
-
-    programmerAuthenticated=true;
-    switchMode(true);
-
-    alert("Acceso autorizado. Bienvenido al panel de programación.");
-
-  }else{
-
-    switchMode(false);
-
-  }
-
-});
-
-$("backCommercial").addEventListener("click",()=>{
-  switchMode(false);
-});
-
-/* =====================================================
-   ADMINISTRACIÓN DE ÁREAS
-   ===================================================== */
-
-$("addArea").addEventListener("click",()=>{
-
-  const name=$("newAreaName").value.trim();
-
-  if(!name){
-    alert("Escribe el nombre del área.");
-    return;
-  }
-
-  if(data.some(a=>a.name.toLowerCase()===name.toLowerCase())){
-    alert("Esta área ya existe.");
-    return;
-  }
-
-  data.push({
-    name:name,
-    diplomas:[]
-  });
-
-  $("newAreaName").value="";
-
-  save();
-
-  alert("Área agregada correctamente.");
-});
-
-window.renameArea=ai=>{
-
-  const name=prompt(
-    "Nuevo nombre del área:",
-    data[ai].name
-  );
-
-  if(name===null||!name.trim())return;
-
-  data[ai].name=name.trim();
-
-  save();
-};
-
-window.deleteArea=ai=>{
-
-  if(!confirm(
-    `¿Eliminar el área "${data[ai].name}" y todos sus diplomas y cursos?`
-  ))return;
-
-  data.splice(ai,1);
-
-  openedArea=null;
-
-  save();
-};
-
-/* =====================================================
-   ADMINISTRACIÓN DE DIPLOMAS
-   ===================================================== */
-
-$("addDiploma").addEventListener("click",()=>{
-
-  const ai=Number($("targetArea").value);
-
-  const name=$("newDiplomaName").value.trim();
-  const total=$("newDiplomaHours").value;
-  const courseName=$("newCourseName").value.trim();
-  const courseHours=$("newCourseHours").value;
-
-  if(!name){
-    alert("Escribe el nombre del diploma.");
-    return;
-  }
-
-  if(total===""){
-    alert("Indica el total de horas lectivas del diploma.");
-    return;
-  }
-
-  if(!courseName){
-    alert("Escribe el nombre del primer curso.");
-    return;
-  }
-
-  if(courseHours===""){
-    alert("Indica las horas lectivas del curso.");
-    return;
-  }
-
-  data[ai].diplomas.push({
-    name:name,
-    total_hours:Number(total),
-    courses:[
-      {
-        name:courseName,
-        hours:Number(courseHours)
-      }
-    ]
-  });
-
-  [
-    "newDiplomaName",
-    "newDiplomaHours",
-    "newCourseName",
-    "newCourseHours"
-  ].forEach(id=>$(id).value="");
-
-  save();
-
-  alert("Diploma y curso creados correctamente.");
-});
-
-window.addDiplomaToArea=ai=>{
-
-  const name=prompt("Nombre del nuevo diploma:");
-
-  if(name===null||!name.trim())return;
-
-  const hours=prompt("Total de horas lectivas del diploma:");
-
-  if(hours===null)return;
-
-  data[ai].diplomas.push({
-    name:name.trim(),
-    total_hours:hours===""?null:Number(hours),
-    courses:[]
-  });
-
-  save();
-
-  alert("Diploma agregado correctamente.");
-};
-
-window.editDiploma=(ai,di)=>{
-
-  const d=data[ai].diplomas[di];
-
-  const name=prompt("Nombre del diploma:",d.name);
-
-  if(name===null)return;
-
-  const hours=prompt(
-    "Total de horas lectivas:",
-    d.total_hours??""
-  );
-
-  if(hours===null)return;
-
-  d.name=name.trim();
-  d.total_hours=hours===""?null:Number(hours);
-
-  save();
-};
-
-window.deleteDiploma=(ai,di)=>{
-
-  if(!confirm("¿Eliminar este diploma y todos sus cursos?"))return;
-
-  data[ai].diplomas.splice(di,1);
-
-  save();
-};
-
-/* =====================================================
-   ADMINISTRACIÓN DE CURSOS
-   ===================================================== */
-
-window.addCourse=(ai,di)=>{
-
-  const name=prompt("Nombre del nuevo curso:");
-
-  if(name===null||!name.trim())return;
-
-  const hours=prompt("Horas lectivas (HL):");
-
-  if(hours===null)return;
-
-  data[ai].diplomas[di].courses.push({
-    name:name.trim(),
-    hours:hours===""?null:Number(hours)
-  });
-
-  save();
-
-  alert("Curso agregado correctamente.");
-};
-
-window.editCourse=(ai,di,ci)=>{
-
-  const c=data[ai].diplomas[di].courses[ci];
-
-  const name=prompt("Nombre del curso:",c.name);
-
-  if(name===null)return;
-
-  const hours=prompt("Horas lectivas (HL):",c.hours??"");
-
-  if(hours===null)return;
-
-  c.name=name.trim();
-  c.hours=hours===""?null:Number(hours);
-
-  save();
-};
-
-window.deleteCourse=(ai,di,ci)=>{
-
-  if(!confirm("¿Eliminar este curso?"))return;
-
-  data[ai].diplomas[di].courses.splice(ci,1);
-
-  save();
-};
-
-/* =====================================================
-   BÚSQUEDA
+   BUSCADOR
    ===================================================== */
 
 $("search").addEventListener("input",()=>{
-  openedArea=null;
-  renderCommercial();
+
+  selectedArea=null;
+
+  renderAll();
+
+  const q=$("search").value.trim().toLowerCase();
+
+  if(q){
+
+    const first=data.findIndex(a=>
+      a.name.toLowerCase().includes(q)||
+      a.diplomas.some(d=>
+        d.name.toLowerCase().includes(q)||
+        d.courses.some(c=>
+          c.name.toLowerCase().includes(q)
+        )
+      )
+    );
+
+    if(first>=0){
+
+      selectedArea=first;
+
+      renderAll();
+
+      document.querySelectorAll(".diploma-card").forEach(card=>{
+
+        const text=card.textContent.toLowerCase();
+
+        if(text.includes(q)){
+          card.classList.add("open");
+        }
+
+      });
+
+    }
+
+  }
+
 });
 
 /* =====================================================
-   EXPORTAR RESPALDO
+   EXPORTAR E IMPORTAR
    ===================================================== */
 
-$("exportData").addEventListener("click",()=>{
+$("exportData").onclick=()=>{
 
   const blob=new Blob(
     [JSON.stringify(data,null,2)],
@@ -1824,25 +2327,21 @@ $("exportData").addEventListener("click",()=>{
 
   const url=URL.createObjectURL(blob);
 
-  const link=document.createElement("a");
+  const a=document.createElement("a");
 
-  link.href=url;
-  link.download="respaldo-rutas-aprendizaje.json";
+  a.href=url;
+  a.download="rutas-aprendizaje-CONTINUA.json";
 
-  link.click();
+  a.click();
 
   URL.revokeObjectURL(url);
-});
+};
 
-/* =====================================================
-   IMPORTAR RESPALDO
-   ===================================================== */
-
-$("importButton").addEventListener("click",()=>{
+$("importButton").onclick=()=>{
   $("importFile").click();
-});
+};
 
-$("importFile").addEventListener("change",async e=>{
+$("importFile").onchange=async e=>{
 
   const file=e.target.files[0];
 
@@ -1850,53 +2349,59 @@ $("importFile").addEventListener("change",async e=>{
 
   try{
 
-    const content=await file.text();
-    const imported=JSON.parse(content);
+    const imported=JSON.parse(await file.text());
 
-    if(!isValidData(imported)){
-      throw new Error("Formato no válido");
+    if(!validData(imported)){
+      throw new Error("Formato inválido");
     }
 
-    if(!confirm("¿Reemplazar toda la información actual con el respaldo?")){
-      e.target.value="";
-      return;
-    }
+    if(!confirm("¿Reemplazar toda la información actual?"))return;
 
-    data=imported;
+    data=normalizeData(imported);
 
     save();
 
-    alert("Respaldo importado correctamente.");
+    alert("Información importada correctamente.");
 
-  }catch(error){
+  }catch(err){
 
-    alert("No se pudo importar el archivo. Verifica que sea un respaldo válido.");
+    alert("No se pudo importar. Verifica el archivo JSON.");
 
   }
 
   e.target.value="";
-});
 
-/* =====================================================
-   RESTAURAR INFORMACIÓN INICIAL
-   ===================================================== */
+};
 
-$("resetData").addEventListener("click",()=>{
+$("resetData").onclick=()=>{
 
   if(!confirm(
-    "Se reemplazarán todos los cambios realizados por la información inicial. ¿Deseas continuar?"
+    "¿Restaurar la información inicial? Se perderán los cambios locales."
   ))return;
 
-  data=cloneInitialData();
+  data=normalizeData(clone(INITIAL_DATA));
+
+  selectedArea=null;
 
   save();
 
   alert("Información inicial restaurada.");
-});
+
+};
 
 /* =====================================================
    INICIALIZACIÓN
    ===================================================== */
+
+function renderAll(){
+
+  renderStats();
+  renderAreas();
+  renderDiplomas();
+  renderSelectors();
+  renderAdmin();
+
+}
 
 renderAll();
 
