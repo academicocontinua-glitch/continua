@@ -463,6 +463,32 @@ button{cursor:pointer}
   font-weight:800;
 }
 
+/* SELECCIÓN COMERCIAL, BUSCADOR Y VALIDACIÓN DE HORAS */
+.search-results-note{font-size:11px;color:#55728c;margin-top:8px;min-height:16px}
+mark.search-highlight{background:#FFEB75;color:#493B00;padding:1px 3px;border-radius:3px;box-shadow:0 0 0 1px #F1D34C}
+.area-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.selection-summary{background:#EAF4FB;border:1px solid #D4E7F5;color:#245575;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:700}
+.diploma-card.completed{border:2px solid #A8DDBD;background:#F5FFF8}
+.diploma-card.completed .diploma-head{background:#F0FBF4}
+.diploma-card.completed .total-hours{background:#DDF5E5;color:#167344}
+.diploma-progress{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 17px;padding:13px;background:#F1F6FA;border:1px solid #E0EAF2;border-radius:11px}
+.diploma-progress.complete{background:#EAF8EF;border-color:#B8E4C7;color:#176B3D}
+.diploma-progress strong{font-size:13px}
+.diploma-progress small{font-size:10px;color:#6D8294}
+.progress-track{height:8px;flex:1;min-width:90px;background:#DCE7EF;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:#268FC4;border-radius:20px;transition:width .25s}
+.diploma-progress.complete .progress-fill{background:#37A96D}
+.course-select{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:0;cursor:pointer}
+.course-select input{width:17px;height:17px;min-width:17px;margin:2px 0 0;accent-color:#1876B4;cursor:pointer}
+.course-select strong{display:block}
+.course-select span{display:block}
+.step-content.is-selected{border-color:#9CCDB0;background:#F5FFF8}
+.step-content.is-selected .step-hours{background:#E0F5E7;color:#187747}
+.area-actions{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+.btn.pdf{background:#E8F1FC;color:#205A8C}
+.btn.select-all{background:#E7F7EF;color:#18764A}
+@media print{.topbar,.hero,.container>section:not(#commercial),.area-actions,.detail-title button,footer{display:none!important}}
+
 /* MENSAJES */
 
 .empty{
@@ -710,14 +736,21 @@ footer strong{color:#176EAA}
   </div>
 
   <div class="area-grid" id="areaGrid"></div>
+  <div class="search-results-note" id="searchResultsNote" aria-live="polite"></div>
 
   <section class="detail-section" id="detailSection">
     <div class="detail-title">
       <div>
         <h3 id="selectedAreaTitle">Área seleccionada</h3>
-        <p>Selecciona un diploma para visualizar su ruta de aprendizaje.</p>
+        <p>Selecciona cursos para calcular las horas y preparar una propuesta para tu cliente.</p>
       </div>
       <button class="btn secondary" id="closeArea">✕ Cerrar área</button>
+    </div>
+    <div class="area-actions">
+      <button class="btn select-all" id="selectAllArea">☑ Seleccionar todos los cursos del área</button>
+      <button class="btn secondary" id="clearAreaSelection">↺ Limpiar selección del área</button>
+      <button class="btn pdf" id="downloadAreaPdf">↓ Descargar PDF del área</button>
+      <span class="selection-summary" id="areaSelectionSummary">0 cursos seleccionados · 0 HL</span>
     </div>
     <div id="diplomaList"></div>
   </section>
@@ -1371,6 +1404,24 @@ function load(){
 let data=load();
 let selectedArea=null;
 let admin=false;
+let searchQuery="";
+// Las selecciones se conservan al navegar entre áreas durante la sesión.
+const selectedCourses=new Set();
+
+function courseKey(ai,di,ci){return `${ai}|${di}|${ci}`;}
+function isCourseSelected(ai,di,ci){return selectedCourses.has(courseKey(ai,di,ci));}
+function selectedHours(d,ai,di){
+  return d.courses.reduce((sum,c,ci)=>sum+(isCourseSelected(ai,di,ci)&&Number.isFinite(Number(c.hours))?Number(c.hours):0),0);
+}
+function selectedCount(d,ai,di){return d.courses.reduce((n,c,ci)=>n+(isCourseSelected(ai,di,ci)?1:0),0);}
+function highlightText(value){
+  const safe=esc(value);
+  const q=searchQuery.trim();
+  if(!q)return safe;
+  const escaped=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  try{return safe.replace(new RegExp(`(${escaped})`,"gi"),'<mark class="search-highlight">$1</mark>');}
+  catch(e){return safe;}
+}
 
 const $=id=>document.getElementById(id);
 
@@ -1400,52 +1451,37 @@ function renderStats(){
 /* ÁREAS */
 
 function renderAreas(){
-  const q=$("search").value.toLocaleLowerCase("es").trim();
+  const q=searchQuery.trim().toLocaleLowerCase("es");
   const grid=$("areaGrid");
   grid.innerHTML="";
   let found=0;
-
   data.forEach((a,i)=>{
-    const matches=
-      a.name.toLocaleLowerCase("es").includes(q)||
-      a.diplomas.some(d=>
-        d.name.toLocaleLowerCase("es").includes(q)||
-        d.courses.some(c=>c.name.toLocaleLowerCase("es").includes(q))
-      );
-
+    const matches=!q||a.name.toLocaleLowerCase("es").includes(q)||a.diplomas.some(d=>
+      d.name.toLocaleLowerCase("es").includes(q)||d.courses.some(c=>c.name.toLocaleLowerCase("es").includes(q))
+    );
     if(!matches)return;
     found++;
-
     const card=document.createElement("div");
     card.className="area-card"+(selectedArea===i?" selected":"");
-
-    card.innerHTML=`
-      <div class="area-icon">${esc(a.icon)}</div>
-      <span class="area-arrow">↗</span>
-      <h4>${esc(a.name)}</h4>
-      <small>${a.diplomas.length} diplomas disponibles</small>
-    `;
-
+    card.innerHTML=`<div class="area-icon">${esc(a.icon)}</div><span class="area-arrow">↗</span><h4>${highlightText(a.name)}</h4><small>${a.diplomas.length} diplomas disponibles</small>`;
     card.onclick=()=>{
       selectedArea=selectedArea===i?null:i;
-      $("search").value="";
       renderAll();
-
       if(selectedArea!==null){
         $("detailSection").scrollIntoView({behavior:"smooth",block:"start"});
+        // Abre los diplomas que contienen la búsqueda, sin borrar el término.
+        if(searchQuery.trim()){
+          data[i].diplomas.forEach((d,di)=>{
+            const haystack=(d.name+" "+d.courses.map(c=>c.name).join(" ")).toLocaleLowerCase("es");
+            if(haystack.includes(searchQuery.trim().toLocaleLowerCase("es"))) $("diploma-"+di)?.classList.add("open");
+          });
+        }
       }
     };
-
     grid.appendChild(card);
   });
-
-  if(!found){
-    grid.innerHTML=`
-      <div class="empty" style="grid-column:1/-1">
-        No encontramos resultados para tu búsqueda.
-      </div>
-    `;
-  }
+  $("searchResultsNote").textContent=q?(found?`${found} área(s) con coincidencias. La búsqueda se mantiene al abrir cada área.`:"No encontramos coincidencias."):"";
+  if(!found)grid.innerHTML=`<div class="empty" style="grid-column:1/-1">No encontramos resultados para tu búsqueda.</div>`;
 }
 
 /* DIPLOMAS Y RUTAS ANIMADAS */
@@ -1453,71 +1489,98 @@ function renderAreas(){
 function renderDiplomas(){
   const section=$("detailSection");
   const list=$("diplomaList");
-
   if(selectedArea===null||!data[selectedArea]){
-    section.classList.remove("visible");
-    list.innerHTML="";
-    return;
+    section.classList.remove("visible");list.innerHTML="";return;
   }
-
   section.classList.add("visible");
-  const area=data[selectedArea];
+  const ai=selectedArea,area=data[ai];
   $("selectedAreaTitle").textContent=area.name;
-
-  list.innerHTML=area.diplomas.map((d,di)=>`
-    <article class="diploma-card" id="diploma-${di}">
+  const areaCount=area.diplomas.reduce((n,d,di)=>n+selectedCount(d,ai,di),0);
+  const areaHours=area.diplomas.reduce((n,d,di)=>n+selectedHours(d,ai,di),0);
+  $("areaSelectionSummary").textContent=`${areaCount} curso(s) seleccionados · ${areaHours} HL`;
+  list.innerHTML=area.diplomas.map((d,di)=>{
+    const hours=selectedHours(d,ai,di),count=selectedCount(d,ai,di);
+    const minimum=Number(d.total_hours)||0;
+    const complete=minimum>0&&hours>=minimum;
+    const percent=minimum>0?Math.min(100,Math.round(hours/minimum*100)):0;
+    const q=searchQuery.trim().toLocaleLowerCase("es");
+    const matchDiploma=q&&(d.name+" "+d.courses.map(c=>c.name).join(" ")).toLocaleLowerCase("es").includes(q);
+    return `
+    <article class="diploma-card ${complete?"completed":""}" id="diploma-${di}">
       <div class="diploma-head" onclick="toggleDiploma(${di})">
-        <div class="diploma-heading">
-          <div class="diploma-symbol">🏅</div>
-          <div>
-            <h4>${esc(d.name)}</h4>
-            <p>${d.courses.length} cursos conforman esta ruta</p>
-          </div>
-        </div>
-
-        <div class="diploma-meta">
-          <span class="total-hours">
-            ${d.total_hours!==null?esc(d.total_hours)+" HL":"Horas por confirmar"}
-          </span>
-          <span class="expand">⌄</span>
-        </div>
+        <div class="diploma-heading"><div class="diploma-symbol">🏅</div><div>
+          <h4>${highlightText(d.name)}</h4><p>${d.courses.length} cursos disponibles · ${count} seleccionado(s)</p>
+        </div></div>
+        <div class="diploma-meta"><span class="total-hours">${d.total_hours!==null?esc(d.total_hours)+" HL mínimos":"Horas mínimas por confirmar"}</span><span class="expand">⌄</span></div>
       </div>
-
       <div class="diploma-body">
-        <div class="route">
-          <div class="route-line"></div>
-
-          ${d.courses.map((c,ci)=>`
-            <div class="route-step">
-              <div class="step-number">${ci+1}</div>
-              <div class="step-content">
-                <div>
-                  <strong>${esc(c.name)}</strong>
-                  <small>CURSO ${String(ci+1).padStart(2,"0")} · RUTA DE APRENDIZAJE</small>
-                </div>
-                <span class="step-hours">
-                  ${c.hours!==null?esc(c.hours)+" HL":"HL pendiente"}
-                </span>
-              </div>
-            </div>
-          `).join("")}
-
-          <div class="route-final">
-            <div class="final-icon">🏆</div>
-            <div class="final-card">
-              <span>DESTINO FINAL DE LA RUTA</span>
-              <h4>${esc(d.name)}</h4>
-              <p>Diploma correspondiente a la ruta de aprendizaje.</p>
-              <div class="final-stamp">✦ DIPLOMA DISPONIBLE</div>
-            </div>
-          </div>
+        <div class="diploma-progress ${complete?"complete":""}">
+          <div><strong>${hours} / ${minimum||"—"} HL seleccionadas</strong><br><small>${complete?"¡Mínimo alcanzado! Esta selección cumple las horas requeridas.":minimum?`Faltan ${Math.max(0,minimum-hours)} HL para alcanzar el mínimo.`:"Configurar el mínimo de horas en el modo programador."}</small></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+          <strong>${percent}%</strong>
+        </div>
+        <div class="route"><div class="route-line"></div>
+          ${d.courses.map((c,ci)=>{
+            const checked=isCourseSelected(ai,di,ci);
+            return `<div class="route-step"><div class="step-number">${ci+1}</div><div class="step-content ${checked?"is-selected":""}">
+              <label class="course-select"><input type="checkbox" ${checked?"checked":""} onchange="toggleCourseSelection(${ai},${di},${ci},this.checked)" aria-label="Seleccionar ${esc(c.name)}"><span><strong>${highlightText(c.name)}</strong><small>CURSO ${String(ci+1).padStart(2,"0")} · RUTA DE APRENDIZAJE</small></span></label>
+              <span class="step-hours">${c.hours!==null?esc(c.hours)+" HL":"HL pendiente"}</span>
+            </div></div>`;
+          }).join("")}
+          <div class="route-final"><div class="final-icon">🏆</div><div class="final-card"><span>DESTINO FINAL DE LA RUTA</span><h4>${highlightText(d.name)}</h4><p>Diploma correspondiente a la ruta de aprendizaje.</p><div class="final-stamp">✦ DIPLOMA DISPONIBLE</div></div></div>
         </div>
       </div>
-    </article>
-  `).join("")||`
-    <div class="empty">Todavía no hay diplomas registrados en esta área.</div>
-  `;
+    </article>`;
+  }).join("")||`<div class="empty">Todavía no hay diplomas registrados en esta área.</div>`;
+  // Con búsqueda activa, se abren automáticamente las rutas coincidentes.
+  if(searchQuery.trim())area.diplomas.forEach((d,di)=>{
+    const hay=(d.name+" "+d.courses.map(c=>c.name).join(" ")).toLocaleLowerCase("es");
+    if(hay.includes(searchQuery.trim().toLocaleLowerCase("es"))) $("diploma-"+di)?.classList.add("open");
+  });
 }
+
+window.toggleCourseSelection=(ai,di,ci,checked)=>{
+  const key=courseKey(ai,di,ci);
+  if(checked)selectedCourses.add(key);else selectedCourses.delete(key);
+  renderDiplomas();
+  // Mantener abiertas las rutas que el usuario está trabajando.
+  document.querySelectorAll(".diploma-card").forEach(card=>{
+    const idx=Number(card.id.replace("diploma-",""));
+    if(idx===di)card.classList.add("open");
+  });
+};
+
+$("selectAllArea").onclick=()=>{
+  if(selectedArea===null)return;
+  data[selectedArea].diplomas.forEach((d,di)=>d.courses.forEach((c,ci)=>selectedCourses.add(courseKey(selectedArea,di,ci))));
+  renderDiplomas();
+  document.querySelectorAll(".diploma-card").forEach(c=>c.classList.add("open"));
+};
+$("clearAreaSelection").onclick=()=>{
+  if(selectedArea===null)return;
+  data[selectedArea].diplomas.forEach((d,di)=>d.courses.forEach((c,ci)=>selectedCourses.delete(courseKey(selectedArea,di,ci))));
+  renderDiplomas();
+};
+
+async function downloadAreaPDF(){
+  if(selectedArea===null)return;
+  const area=data[selectedArea];
+  const rows=area.diplomas.map((d,di)=>({d,di,courses:d.courses.map((c,ci)=>({c,ci})).filter(x=>isCourseSelected(selectedArea,di,x.ci))})).filter(x=>x.courses.length);
+  if(!rows.length){alert("Selecciona al menos un curso o utiliza ‘Seleccionar todos’ antes de generar el PDF.");return;}
+  const totalCourses=rows.reduce((n,r)=>n+r.courses.length,0);
+  const totalHours=rows.reduce((n,r)=>n+r.courses.reduce((m,x)=>m+(Number(x.c.hours)||0),0),0);
+  const win=window.open("","_blank");
+  if(!win){alert("Permite las ventanas emergentes para generar el PDF.");return;}
+  const content=rows.map(({d,di,courses})=>{
+    const hours=courses.reduce((n,x)=>n+(Number(x.c.hours)||0),0);
+    const min=Number(d.total_hours)||0;
+    const status=min&&hours>=min?"Mínimo de horas alcanzado":min?`Faltan ${min-hours} HL para alcanzar el mínimo`:"Mínimo de horas no especificado";
+    return `<section class="diploma"><h2>${esc(d.name)}</h2><table><thead><tr><th>Curso seleccionado</th><th>Horas lectivas</th></tr></thead><tbody>${courses.map(x=>`<tr><td>${esc(x.c.name)}</td><td>${x.c.hours??"Por confirmar"} ${x.c.hours!==null?"HL":""}</td></tr>`).join("")}</tbody></table><div class="totals"><b>Total seleccionado: ${hours} HL</b><span>Mínimo requerido: ${min||"No especificado"} HL</span><strong>${status}</strong></div></section>`;
+  }).join("");
+  win.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ruta de Aprendizaje - CONTINUA UC</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#18334F;margin:34px;font-size:12px}.head{background:#12365A;color:white;padding:24px;text-align:center;border-radius:8px;margin-bottom:22px}.head h1{font-size:21px;margin:0 0 7px;letter-spacing:.5px}.head p{margin:0;color:#D7E7F5;font-size:12px}.area{font-size:16px;margin:0 0 18px}.diploma{margin:0 0 22px;page-break-inside:avoid}.diploma h2{font-size:15px;color:#1768A5;border-bottom:2px solid #DCE8F1;padding-bottom:8px}.diploma table{width:100%;border-collapse:collapse;margin-top:10px}.diploma th{background:#EAF3FA;text-align:left}.diploma th,.diploma td{border:1px solid #DCE5ED;padding:9px}.diploma th:last-child,.diploma td:last-child{text-align:center;width:110px}.totals{background:#F2F6FB;border-radius:7px;padding:11px;margin-top:9px;display:flex;flex-direction:column;gap:5px}.totals strong{color:#167747}.grand{background:#EAF4FB;padding:14px;border-radius:8px;margin-top:20px;font-size:13px}.foot{margin-top:28px;text-align:center;color:#8092A5;font-size:10px}@media print{body{margin:18mm}.head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.diploma th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><header class="head"><h1>RUTA DE APRENDIZAJE - CONTINUA UC</h1><p>Propuesta de formación académica</p></header><h2 class="area">Área: ${esc(area.name)}</h2>${content}<div class="grand"><b>Resumen de la propuesta</b><br>${totalCourses} cursos seleccionados · ${totalHours} HL acumuladas</div><div class="foot">Documento informativo de rutas de aprendizaje · CONTINUA UC<br>Una creación de: Lázaro Purizaca</div><script>window.onload=()=>{setTimeout(()=>window.print(),350)};<\/script></body></html>`);
+  win.document.close();
+}
+$("downloadAreaPdf").onclick=downloadAreaPDF;
 
 window.toggleDiploma=di=>{
   const card=$("diploma-"+di);
@@ -1760,30 +1823,9 @@ function renderAdmin(){
 /* BUSCADOR */
 
 $("search").addEventListener("input",()=>{
+  searchQuery=$("search").value.trim();
   selectedArea=null;
   renderAll();
-
-  const q=$("search").value.trim().toLowerCase();
-
-  if(q){
-    const first=data.findIndex(a=>
-      a.name.toLowerCase().includes(q)||
-      a.diplomas.some(d=>
-        d.name.toLowerCase().includes(q)||
-        d.courses.some(c=>c.name.toLowerCase().includes(q))
-      )
-    );
-
-    if(first>=0){
-      selectedArea=first;
-      renderAll();
-
-      document.querySelectorAll(".diploma-card").forEach(card=>{
-        const text=card.textContent.toLowerCase();
-        if(text.includes(q))card.classList.add("open");
-      });
-    }
-  }
 });
 
 /* EXPORTAR E IMPORTAR */
@@ -1828,6 +1870,7 @@ $("resetData").onclick=()=>{
 
   data=normalizeData(clone(INITIAL_DATA));
   selectedArea=null;
+  selectedCourses.clear();
   save();
   alert("Información inicial restaurada.");
 };
@@ -1835,6 +1878,7 @@ $("resetData").onclick=()=>{
 /* INICIALIZACIÓN */
 
 function renderAll(){
+  searchQuery=$("search").value.trim();
   renderStats();
   renderAreas();
   renderDiplomas();
