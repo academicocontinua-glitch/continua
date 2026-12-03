@@ -1539,27 +1539,49 @@ function renderDiplomas(){
   });
 }
 
+function refreshSelectionUI(){
+  if(selectedArea===null||!data[selectedArea])return;
+  const ai=selectedArea,area=data[ai];
+  const areaCount=area.diplomas.reduce((n,d,di)=>n+selectedCount(d,ai,di),0);
+  const areaHours=area.diplomas.reduce((n,d,di)=>n+selectedHours(d,ai,di),0);
+  $("areaSelectionSummary").textContent=`${areaCount} curso(s) seleccionados · ${areaHours} HL`;
+  area.diplomas.forEach((d,di)=>{
+    const card=$("diploma-"+di);if(!card)return;
+    const hours=selectedHours(d,ai,di),count=selectedCount(d,ai,di),minimum=Number(d.total_hours)||0;
+    const complete=minimum>0&&hours>=minimum,percent=minimum>0?Math.min(100,Math.round(hours/minimum*100)):0;
+    card.classList.toggle("completed",complete);
+    const subtitle=card.querySelector(".diploma-heading p");if(subtitle)subtitle.textContent=`${d.courses.length} cursos disponibles · ${count} seleccionado(s)`;
+    const progress=card.querySelector(".diploma-progress");
+    if(progress){
+      progress.classList.toggle("complete",complete);
+      const strong=progress.querySelector("div strong");if(strong)strong.textContent=`${hours} / ${minimum||"—"} HL seleccionadas`;
+      const small=progress.querySelector("div small");if(small)small.textContent=complete?"¡Mínimo alcanzado! Esta selección cumple las horas requeridas.":minimum?`Faltan ${Math.max(0,minimum-hours)} HL para alcanzar el mínimo.`:"Configurar el mínimo de horas en el modo programador.";
+      const fill=progress.querySelector(".progress-fill");if(fill)fill.style.width=percent+"%";
+      const pct=progress.querySelector("div");const percentLabel=progress.lastElementChild;if(percentLabel)percentLabel.textContent=percent+"%";
+    }
+    d.courses.forEach((c,ci)=>{
+      const input=card.querySelector(`input[onchange*="toggleCourseSelection(${ai},${di},${ci},"]`);
+      if(input){input.checked=isCourseSelected(ai,di,ci);input.closest(".step-content")?.classList.toggle("is-selected",input.checked);}
+    });
+  });
+}
+
 window.toggleCourseSelection=(ai,di,ci,checked)=>{
   const key=courseKey(ai,di,ci);
   if(checked)selectedCourses.add(key);else selectedCourses.delete(key);
-  renderDiplomas();
-  // Mantener abiertas las rutas que el usuario está trabajando.
-  document.querySelectorAll(".diploma-card").forEach(card=>{
-    const idx=Number(card.id.replace("diploma-",""));
-    if(idx===di)card.classList.add("open");
-  });
+  // Actualiza solo contadores y estilos: no reconstruye la ruta ni reinicia sus animaciones.
+  refreshSelectionUI();
 };
 
 $("selectAllArea").onclick=()=>{
   if(selectedArea===null)return;
   data[selectedArea].diplomas.forEach((d,di)=>d.courses.forEach((c,ci)=>selectedCourses.add(courseKey(selectedArea,di,ci))));
-  renderDiplomas();
-  document.querySelectorAll(".diploma-card").forEach(c=>c.classList.add("open"));
+  refreshSelectionUI();
 };
 $("clearAreaSelection").onclick=()=>{
   if(selectedArea===null)return;
   data[selectedArea].diplomas.forEach((d,di)=>d.courses.forEach((c,ci)=>selectedCourses.delete(courseKey(selectedArea,di,ci))));
-  renderDiplomas();
+  refreshSelectionUI();
 };
 
 async function downloadAreaPDF(){
@@ -1577,7 +1599,7 @@ async function downloadAreaPDF(){
     const status=min&&hours>=min?"Mínimo de horas alcanzado":min?`Faltan ${min-hours} HL para alcanzar el mínimo`:"Mínimo de horas no especificado";
     return `<section class="diploma"><h2>${esc(d.name)}</h2><table><thead><tr><th>Curso seleccionado</th><th>Horas lectivas</th></tr></thead><tbody>${courses.map(x=>`<tr><td>${esc(x.c.name)}</td><td>${x.c.hours??"Por confirmar"} ${x.c.hours!==null?"HL":""}</td></tr>`).join("")}</tbody></table><div class="totals"><b>Total seleccionado: ${hours} HL</b><span>Mínimo requerido: ${min||"No especificado"} HL</span><strong>${status}</strong></div></section>`;
   }).join("");
-  win.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ruta de Aprendizaje - CONTINUA UC</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#18334F;margin:34px;font-size:12px}.head{background:#12365A;color:white;padding:24px;text-align:center;border-radius:8px;margin-bottom:22px}.head h1{font-size:21px;margin:0 0 7px;letter-spacing:.5px}.head p{margin:0;color:#D7E7F5;font-size:12px}.area{font-size:16px;margin:0 0 18px}.diploma{margin:0 0 22px;page-break-inside:avoid}.diploma h2{font-size:15px;color:#1768A5;border-bottom:2px solid #DCE8F1;padding-bottom:8px}.diploma table{width:100%;border-collapse:collapse;margin-top:10px}.diploma th{background:#EAF3FA;text-align:left}.diploma th,.diploma td{border:1px solid #DCE5ED;padding:9px}.diploma th:last-child,.diploma td:last-child{text-align:center;width:110px}.totals{background:#F2F6FB;border-radius:7px;padding:11px;margin-top:9px;display:flex;flex-direction:column;gap:5px}.totals strong{color:#167747}.grand{background:#EAF4FB;padding:14px;border-radius:8px;margin-top:20px;font-size:13px}.foot{margin-top:28px;text-align:center;color:#8092A5;font-size:10px}@media print{body{margin:18mm}.head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.diploma th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><header class="head"><h1>RUTA DE APRENDIZAJE - CONTINUA UC</h1><p>Propuesta de formación académica</p></header><h2 class="area">Área: ${esc(area.name)}</h2>${content}<div class="grand"><b>Resumen de la propuesta</b><br>${totalCourses} cursos seleccionados · ${totalHours} HL acumuladas</div><div class="foot">Documento informativo de rutas de aprendizaje · CONTINUA UC<br>Una creación de: Lázaro Purizaca</div><script>window.onload=()=>{setTimeout(()=>window.print(),350)};<\/script></body></html>`);
+  win.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ruta de Aprendizaje - CONTINUA UC</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#18334F;margin:34px;font-size:12px}.head{background:#12365A;color:white;padding:24px;text-align:center;border-radius:8px;margin-bottom:22px}.head h1{font-size:21px;margin:0 0 7px;letter-spacing:.5px}.head p{margin:0;color:#D7E7F5;font-size:12px}.area{font-size:16px;margin:0 0 18px}.diploma{margin:0 0 22px;page-break-inside:avoid}.diploma h2{font-size:15px;color:#1768A5;border-bottom:2px solid #DCE8F1;padding-bottom:8px}.diploma table{width:100%;border-collapse:collapse;margin-top:10px}.diploma th{background:#EAF3FA;text-align:left}.diploma th,.diploma td{border:1px solid #DCE5ED;padding:9px}.diploma th:last-child,.diploma td:last-child{text-align:center;width:110px}.totals{background:#F2F6FB;border-radius:7px;padding:11px;margin-top:9px;display:flex;flex-direction:column;gap:5px}.totals strong{color:#167747}.grand{background:#EAF4FB;padding:14px;border-radius:8px;margin-top:20px;font-size:13px}.foot{display:none}body{position:relative}body:before{content:"HOJA BORRADOR";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font-size:64px;font-weight:800;letter-spacing:7px;color:rgba(70,90,110,.15);white-space:nowrap;z-index:0;pointer-events:none}body>*{position:relative;z-index:1}@media print{body{margin:18mm}.head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.diploma th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><header class="head"><h1>RUTA DE APRENDIZAJE - CONTINUA UC</h1><p>Propuesta de formación académica</p></header><h2 class="area">Área: ${esc(area.name)}</h2>${content}<div class="grand"><b>Resumen de la propuesta</b><br>${totalCourses} cursos seleccionados · ${totalHours} HL acumuladas</div><script>window.onload=()=>{setTimeout(()=>window.print(),350)};<\/script></body></html>`);
   win.document.close();
 }
 $("downloadAreaPdf").onclick=downloadAreaPDF;
